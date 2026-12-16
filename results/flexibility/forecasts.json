@@ -1,0 +1,1694 @@
+{
+  "config": {
+    "hidden": 64,
+    "batch": 128,
+    "epochs": 5,
+    "updates": 24,
+    "lr": 0.0005,
+    "val_samples": 256,
+    "patience": 4
+  },
+  "device": "cuda",
+  "rows": [
+    {
+      "network": "rural3",
+      "scale_kw": 54.36386086309525,
+      "threshold_kw": 95.73505000000003,
+      "offset_kw": 23.410725413004563,
+      "n": 32444,
+      "models": {
+        "persistence": {
+          "mae_kw": 10.498715294045125,
+          "q98_loss": 0.9120866286524482,
+          "coverage": 0.9931882628529158,
+          "warning_steps": 4891,
+          "high_steps": 241,
+          "high_warned": 223,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 95.73505000000003,
+            "scored": 32444,
+            "alerts": 904,
+            "minutes_warned": 73365,
+            "minutes_outside": 70020,
+            "unmatched_alerts": 842,
+            "unknown": 0,
+            "missed": 84,
+            "timing": {
+              "0": {
+                "early": 62,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 62,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 62,
+                "late": 0,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "weekly": {
+          "mae_kw": 14.29549001356183,
+          "q98_loss": 1.3215318049562332,
+          "coverage": 0.9807360374799655,
+          "warning_steps": 6951,
+          "high_steps": 241,
+          "high_warned": 224,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 95.73505000000003,
+            "scored": 32444,
+            "alerts": 1085,
+            "minutes_warned": 104265,
+            "minutes_outside": 100905,
+            "unmatched_alerts": 1016,
+            "unknown": 0,
+            "missed": 77,
+            "timing": {
+              "0": {
+                "early": 69,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 69,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 69,
+                "late": 0,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "frozen": {
+          "mae_kw": 11.40320037644944,
+          "q98_loss": 1.3082613204040092,
+          "coverage": 0.9093823203057576,
+          "warning_steps": 1817,
+          "high_steps": 241,
+          "high_warned": 174,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 95.73505000000003,
+            "scored": 32444,
+            "alerts": 186,
+            "minutes_warned": 27255,
+            "minutes_outside": 24645,
+            "unmatched_alerts": 141,
+            "unknown": 0,
+            "missed": 101,
+            "timing": {
+              "0": {
+                "early": 44,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 44,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 44,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "recalibrated": {
+          "mae_kw": 11.40320037644944,
+          "q98_loss": 0.9268249207064763,
+          "coverage": 0.9924177043521144,
+          "warning_steps": 4750,
+          "high_steps": 241,
+          "high_warned": 216,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 95.73505000000003,
+            "scored": 32444,
+            "alerts": 246,
+            "minutes_warned": 71250,
+            "minutes_outside": 68010,
+            "unmatched_alerts": 189,
+            "unknown": 0,
+            "missed": 89,
+            "timing": {
+              "0": {
+                "early": 56,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 56,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 56,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "adapted": {
+          "mae_kw": 14.858340993669284,
+          "q98_loss": 0.8237629876092181,
+          "coverage": 0.9915546788312168,
+          "warning_steps": 5206,
+          "high_steps": 241,
+          "high_warned": 229,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 95.73505000000003,
+            "scored": 32444,
+            "alerts": 353,
+            "minutes_warned": 78090,
+            "minutes_outside": 74655,
+            "unmatched_alerts": 291,
+            "unknown": 0,
+            "missed": 84,
+            "timing": {
+              "0": {
+                "early": 62,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 62,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 61,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "sha256": "0f71f39fadf674a7c9e59367b9409caaf50ccab9fd33e9d62244ef3ec62a8fdd",
+          "frozen_mae": 11.558262108994708,
+          "adapted_mae": 15.431797989490995,
+          "curve": [
+            {
+              "train": 0.05092673748731613,
+              "validation": null
+            },
+            {
+              "train": 0.04610533267259598,
+              "validation": null
+            },
+            {
+              "train": 0.045340415090322495,
+              "validation": null
+            },
+            {
+              "train": 0.04486333951354027,
+              "validation": null
+            },
+            {
+              "train": 0.04418480396270752,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "sha256": "dedb75600dec005347a6382f270b30f93e4310106ff40dbcd4a6824d70bf2220",
+          "frozen_mae": 11.702784489810035,
+          "adapted_mae": 14.638819838907494,
+          "curve": [
+            {
+              "train": 0.053163569420576096,
+              "validation": null
+            },
+            {
+              "train": 0.04734540730714798,
+              "validation": null
+            },
+            {
+              "train": 0.04605388641357422,
+              "validation": null
+            },
+            {
+              "train": 0.04624256119132042,
+              "validation": null
+            },
+            {
+              "train": 0.04452770948410034,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "sha256": "dcc63d8cba72c0b85e69352a2385f603cba96a0519da672087409d46ff144af0",
+          "frozen_mae": 11.142156407971052,
+          "adapted_mae": 14.857801258269397,
+          "curve": [
+            {
+              "train": 0.05042731761932373,
+              "validation": null
+            },
+            {
+              "train": 0.044695787131786346,
+              "validation": null
+            },
+            {
+              "train": 0.04581090807914734,
+              "validation": null
+            },
+            {
+              "train": 0.043495357036590576,
+              "validation": null
+            },
+            {
+              "train": 0.04389007017016411,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "network": "rural3_2024",
+      "scale_kw": 75.67541108630952,
+      "threshold_kw": 144.20405000000002,
+      "offset_kw": 41.82561604817708,
+      "n": 32444,
+      "models": {
+        "persistence": {
+          "mae_kw": 18.936677413389226,
+          "q98_loss": 1.5777373887313537,
+          "coverage": 0.9910923437307361,
+          "warning_steps": 4966,
+          "high_steps": 255,
+          "high_warned": 198,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 144.20405000000002,
+            "scored": 32444,
+            "alerts": 1011,
+            "minutes_warned": 74490,
+            "minutes_outside": 71520,
+            "unmatched_alerts": 933,
+            "unknown": 0,
+            "missed": 53,
+            "timing": {
+              "0": {
+                "early": 76,
+                "late": 2,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 76,
+                "late": 2,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 73,
+                "late": 5,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "weekly": {
+          "mae_kw": 21.611360775490077,
+          "q98_loss": 1.8163347830107275,
+          "coverage": 0.9875477746270497,
+          "warning_steps": 5993,
+          "high_steps": 255,
+          "high_warned": 246,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 144.20405000000002,
+            "scored": 32444,
+            "alerts": 1073,
+            "minutes_warned": 89895,
+            "minutes_outside": 86205,
+            "unmatched_alerts": 988,
+            "unknown": 0,
+            "missed": 46,
+            "timing": {
+              "0": {
+                "early": 85,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 85,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 85,
+                "late": 0,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "frozen": {
+          "mae_kw": 20.158630705218567,
+          "q98_loss": 2.8094738700177055,
+          "coverage": 0.8733201824682529,
+          "warning_steps": 1154,
+          "high_steps": 255,
+          "high_warned": 65,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 144.20405000000002,
+            "scored": 32444,
+            "alerts": 218,
+            "minutes_warned": 17310,
+            "minutes_outside": 16335,
+            "unmatched_alerts": 187,
+            "unknown": 0,
+            "missed": 100,
+            "timing": {
+              "0": {
+                "early": 27,
+                "late": 4,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 27,
+                "late": 4,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 24,
+                "late": 7,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "recalibrated": {
+          "mae_kw": 20.158630705218567,
+          "q98_loss": 1.5218829987279205,
+          "coverage": 0.98995191714955,
+          "warning_steps": 4303,
+          "high_steps": 255,
+          "high_warned": 215,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 144.20405000000002,
+            "scored": 32444,
+            "alerts": 345,
+            "minutes_warned": 64545,
+            "minutes_outside": 61320,
+            "unmatched_alerts": 282,
+            "unknown": 0,
+            "missed": 68,
+            "timing": {
+              "0": {
+                "early": 63,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 63,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 62,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "adapted": {
+          "mae_kw": 27.013818521680037,
+          "q98_loss": 1.5213093724040947,
+          "coverage": 0.9941437553939095,
+          "warning_steps": 5322,
+          "high_steps": 255,
+          "high_warned": 234,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 144.20405000000002,
+            "scored": 32444,
+            "alerts": 416,
+            "minutes_warned": 79830,
+            "minutes_outside": 76320,
+            "unmatched_alerts": 350,
+            "unknown": 0,
+            "missed": 65,
+            "timing": {
+              "0": {
+                "early": 64,
+                "late": 2,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 64,
+                "late": 2,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 62,
+                "late": 4,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "sha256": "0f71f39fadf674a7c9e59367b9409caaf50ccab9fd33e9d62244ef3ec62a8fdd",
+          "frozen_mae": 20.41047148191114,
+          "adapted_mae": 27.65584385825428,
+          "curve": [
+            {
+              "train": 0.07860540598630905,
+              "validation": null
+            },
+            {
+              "train": 0.0672093853354454,
+              "validation": null
+            },
+            {
+              "train": 0.0649687796831131,
+              "validation": null
+            },
+            {
+              "train": 0.06393104046583176,
+              "validation": null
+            },
+            {
+              "train": 0.06255876272916794,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "sha256": "dedb75600dec005347a6382f270b30f93e4310106ff40dbcd4a6824d70bf2220",
+          "frozen_mae": 20.527855257747383,
+          "adapted_mae": 26.72795620112575,
+          "curve": [
+            {
+              "train": 0.07690810412168503,
+              "validation": null
+            },
+            {
+              "train": 0.06760542839765549,
+              "validation": null
+            },
+            {
+              "train": 0.06479819864034653,
+              "validation": null
+            },
+            {
+              "train": 0.06462721526622772,
+              "validation": null
+            },
+            {
+              "train": 0.062134549021720886,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "sha256": "dcc63d8cba72c0b85e69352a2385f603cba96a0519da672087409d46ff144af0",
+          "frozen_mae": 19.740513728402455,
+          "adapted_mae": 26.793988597022842,
+          "curve": [
+            {
+              "train": 0.07463368773460388,
+              "validation": null
+            },
+            {
+              "train": 0.06650759279727936,
+              "validation": null
+            },
+            {
+              "train": 0.06372304260730743,
+              "validation": null
+            },
+            {
+              "train": 0.0610053651034832,
+              "validation": null
+            },
+            {
+              "train": 0.059551358222961426,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "network": "rural3_2034",
+      "scale_kw": 83.307203125,
+      "threshold_kw": 166.80160000000004,
+      "offset_kw": 58.310130961100256,
+      "n": 32444,
+      "models": {
+        "persistence": {
+          "mae_kw": 22.81584521020836,
+          "q98_loss": 2.015066900505488,
+          "coverage": 0.9911539884108002,
+          "warning_steps": 5569,
+          "high_steps": 251,
+          "high_warned": 197,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 166.80160000000004,
+            "scored": 32444,
+            "alerts": 1132,
+            "minutes_warned": 83535,
+            "minutes_outside": 80580,
+            "unmatched_alerts": 1058,
+            "unknown": 0,
+            "missed": 49,
+            "timing": {
+              "0": {
+                "early": 72,
+                "late": 2,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 72,
+                "late": 2,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 69,
+                "late": 5,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "weekly": {
+          "mae_kw": 24.62344347182838,
+          "q98_loss": 2.1298745555418583,
+          "coverage": 0.9912464554308963,
+          "warning_steps": 6191,
+          "high_steps": 251,
+          "high_warned": 233,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 166.80160000000004,
+            "scored": 32444,
+            "alerts": 1155,
+            "minutes_warned": 92865,
+            "minutes_outside": 89370,
+            "unmatched_alerts": 1071,
+            "unknown": 0,
+            "missed": 39,
+            "timing": {
+              "0": {
+                "early": 84,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 84,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 84,
+                "late": 0,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "frozen": {
+          "mae_kw": 24.14206498682026,
+          "q98_loss": 4.037271115269617,
+          "coverage": 0.8635803230181235,
+          "warning_steps": 948,
+          "high_steps": 251,
+          "high_warned": 41,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 166.80160000000004,
+            "scored": 32444,
+            "alerts": 211,
+            "minutes_warned": 14220,
+            "minutes_outside": 13605,
+            "unmatched_alerts": 186,
+            "unknown": 0,
+            "missed": 98,
+            "timing": {
+              "0": {
+                "early": 19,
+                "late": 6,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 19,
+                "late": 6,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 16,
+                "late": 9,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "recalibrated": {
+          "mae_kw": 24.14206498682026,
+          "q98_loss": 1.9201189196270685,
+          "coverage": 0.9896128714091974,
+          "warning_steps": 4634,
+          "high_steps": 251,
+          "high_warned": 212,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 166.80160000000004,
+            "scored": 32444,
+            "alerts": 418,
+            "minutes_warned": 69510,
+            "minutes_outside": 66330,
+            "unmatched_alerts": 353,
+            "unknown": 0,
+            "missed": 58,
+            "timing": {
+              "0": {
+                "early": 64,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 64,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 64,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "adapted": {
+          "mae_kw": 32.162972098263495,
+          "q98_loss": 1.9029943412529569,
+          "coverage": 0.9947293798545186,
+          "warning_steps": 6082,
+          "high_steps": 251,
+          "high_warned": 229,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 166.80160000000004,
+            "scored": 32444,
+            "alerts": 493,
+            "minutes_warned": 91230,
+            "minutes_outside": 87795,
+            "unmatched_alerts": 426,
+            "unknown": 0,
+            "missed": 56,
+            "timing": {
+              "0": {
+                "early": 65,
+                "late": 2,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 65,
+                "late": 2,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 63,
+                "late": 4,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "sha256": "0f71f39fadf674a7c9e59367b9409caaf50ccab9fd33e9d62244ef3ec62a8fdd",
+          "frozen_mae": 24.462196477119072,
+          "adapted_mae": 32.677402681263466,
+          "curve": [
+            {
+              "train": 0.0932730883359909,
+              "validation": null
+            },
+            {
+              "train": 0.07861559092998505,
+              "validation": null
+            },
+            {
+              "train": 0.07483181357383728,
+              "validation": null
+            },
+            {
+              "train": 0.07328864932060242,
+              "validation": null
+            },
+            {
+              "train": 0.07051800191402435,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "sha256": "dedb75600dec005347a6382f270b30f93e4310106ff40dbcd4a6824d70bf2220",
+          "frozen_mae": 24.509104585336576,
+          "adapted_mae": 32.13916823868501,
+          "curve": [
+            {
+              "train": 0.09164373576641083,
+              "validation": null
+            },
+            {
+              "train": 0.07904627174139023,
+              "validation": null
+            },
+            {
+              "train": 0.07448740303516388,
+              "validation": null
+            },
+            {
+              "train": 0.07312016189098358,
+              "validation": null
+            },
+            {
+              "train": 0.07005852460861206,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "sha256": "dcc63d8cba72c0b85e69352a2385f603cba96a0519da672087409d46ff144af0",
+          "frozen_mae": 23.654684411491562,
+          "adapted_mae": 31.81067273209909,
+          "curve": [
+            {
+              "train": 0.08925589919090271,
+              "validation": null
+            },
+            {
+              "train": 0.07770218700170517,
+              "validation": null
+            },
+            {
+              "train": 0.0726652443408966,
+              "validation": null
+            },
+            {
+              "train": 0.06915536522865295,
+              "validation": null
+            },
+            {
+              "train": 0.06680928170681,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "network": "urban6",
+      "scale_kw": 84.33956956845238,
+      "threshold_kw": 136.6434,
+      "offset_kw": 27.856521016438812,
+      "n": 32444,
+      "models": {
+        "persistence": {
+          "mae_kw": 11.004774904450747,
+          "q98_loss": 1.0090427906546673,
+          "coverage": 0.9893354703489089,
+          "warning_steps": 4631,
+          "high_steps": 286,
+          "high_warned": 270,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 136.6434,
+            "scored": 32444,
+            "alerts": 846,
+            "minutes_warned": 69465,
+            "minutes_outside": 65415,
+            "unmatched_alerts": 780,
+            "unknown": 0,
+            "missed": 99,
+            "timing": {
+              "0": {
+                "early": 66,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 66,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 65,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "weekly": {
+          "mae_kw": 12.034035322401676,
+          "q98_loss": 1.133947865861177,
+          "coverage": 0.9936505979533966,
+          "warning_steps": 5985,
+          "high_steps": 286,
+          "high_warned": 251,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 136.6434,
+            "scored": 32444,
+            "alerts": 949,
+            "minutes_warned": 89775,
+            "minutes_outside": 86010,
+            "unmatched_alerts": 876,
+            "unknown": 0,
+            "missed": 92,
+            "timing": {
+              "0": {
+                "early": 72,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 72,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 72,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "frozen": {
+          "mae_kw": 12.256420657676749,
+          "q98_loss": 1.6966778047381192,
+          "coverage": 0.9275366785846382,
+          "warning_steps": 3332,
+          "high_steps": 286,
+          "high_warned": 240,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 136.6434,
+            "scored": 32444,
+            "alerts": 212,
+            "minutes_warned": 49980,
+            "minutes_outside": 46380,
+            "unmatched_alerts": 156,
+            "unknown": 0,
+            "missed": 109,
+            "timing": {
+              "0": {
+                "early": 55,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 55,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 55,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "recalibrated": {
+          "mae_kw": 12.256420657676749,
+          "q98_loss": 1.2448820914437793,
+          "coverage": 0.9884724448280113,
+          "warning_steps": 7790,
+          "high_steps": 286,
+          "high_warned": 270,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 136.6434,
+            "scored": 32444,
+            "alerts": 334,
+            "minutes_warned": 116850,
+            "minutes_outside": 112800,
+            "unmatched_alerts": 275,
+            "unknown": 0,
+            "missed": 106,
+            "timing": {
+              "0": {
+                "early": 58,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 58,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 57,
+                "late": 2,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "adapted": {
+          "mae_kw": 15.53270537494115,
+          "q98_loss": 0.9686928638552229,
+          "coverage": 0.9884724448280113,
+          "warning_steps": 8146,
+          "high_steps": 286,
+          "high_warned": 271,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 136.6434,
+            "scored": 32444,
+            "alerts": 448,
+            "minutes_warned": 122190,
+            "minutes_outside": 118125,
+            "unmatched_alerts": 389,
+            "unknown": 0,
+            "missed": 106,
+            "timing": {
+              "0": {
+                "early": 59,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 59,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 58,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "sha256": "0f71f39fadf674a7c9e59367b9409caaf50ccab9fd33e9d62244ef3ec62a8fdd",
+          "frozen_mae": 12.706283520278854,
+          "adapted_mae": 15.638651074377153,
+          "curve": [
+            {
+              "train": 0.036947496235370636,
+              "validation": null
+            },
+            {
+              "train": 0.03267013281583786,
+              "validation": null
+            },
+            {
+              "train": 0.03166597709059715,
+              "validation": null
+            },
+            {
+              "train": 0.03148854151368141,
+              "validation": null
+            },
+            {
+              "train": 0.03035677969455719,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "sha256": "dedb75600dec005347a6382f270b30f93e4310106ff40dbcd4a6824d70bf2220",
+          "frozen_mae": 12.55333579924903,
+          "adapted_mae": 16.233892141468207,
+          "curve": [
+            {
+              "train": 0.037998851388692856,
+              "validation": null
+            },
+            {
+              "train": 0.033755719661712646,
+              "validation": null
+            },
+            {
+              "train": 0.03238607197999954,
+              "validation": null
+            },
+            {
+              "train": 0.031555548310279846,
+              "validation": null
+            },
+            {
+              "train": 0.02999291382730007,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "sha256": "dcc63d8cba72c0b85e69352a2385f603cba96a0519da672087409d46ff144af0",
+          "frozen_mae": 11.890715996358649,
+          "adapted_mae": 15.094086095126574,
+          "curve": [
+            {
+              "train": 0.03643979877233505,
+              "validation": null
+            },
+            {
+              "train": 0.031247301027178764,
+              "validation": null
+            },
+            {
+              "train": 0.03154143691062927,
+              "validation": null
+            },
+            {
+              "train": 0.030103862285614014,
+              "validation": null
+            },
+            {
+              "train": 0.030053546652197838,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "network": "urban6_2024",
+      "scale_kw": 83.88300558035715,
+      "threshold_kw": 134.61305000000002,
+      "offset_kw": 27.51072141520183,
+      "n": 32444,
+      "models": {
+        "persistence": {
+          "mae_kw": 11.69540358772038,
+          "q98_loss": 1.012485970903712,
+          "coverage": 0.9883491554678832,
+          "warning_steps": 4198,
+          "high_steps": 274,
+          "high_warned": 253,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 134.61305000000002,
+            "scored": 32444,
+            "alerts": 749,
+            "minutes_warned": 62970,
+            "minutes_outside": 59175,
+            "unmatched_alerts": 683,
+            "unknown": 0,
+            "missed": 89,
+            "timing": {
+              "0": {
+                "early": 66,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 66,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 65,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "weekly": {
+          "mae_kw": 14.251908365183084,
+          "q98_loss": 1.2327127018863282,
+          "coverage": 0.9875169522870176,
+          "warning_steps": 5559,
+          "high_steps": 274,
+          "high_warned": 234,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 134.61305000000002,
+            "scored": 32444,
+            "alerts": 842,
+            "minutes_warned": 83385,
+            "minutes_outside": 79875,
+            "unmatched_alerts": 776,
+            "unknown": 0,
+            "missed": 89,
+            "timing": {
+              "0": {
+                "early": 66,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 66,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 65,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "frozen": {
+          "mae_kw": 12.232691873939972,
+          "q98_loss": 1.6202775545614747,
+          "coverage": 0.9282455924053754,
+          "warning_steps": 3002,
+          "high_steps": 274,
+          "high_warned": 214,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 134.61305000000002,
+            "scored": 32444,
+            "alerts": 200,
+            "minutes_warned": 45030,
+            "minutes_outside": 41820,
+            "unmatched_alerts": 153,
+            "unknown": 0,
+            "missed": 108,
+            "timing": {
+              "0": {
+                "early": 45,
+                "late": 2,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 45,
+                "late": 2,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 45,
+                "late": 2,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "recalibrated": {
+          "mae_kw": 12.232691873939972,
+          "q98_loss": 1.2163083158604844,
+          "coverage": 0.9892121809887807,
+          "warning_steps": 6290,
+          "high_steps": 274,
+          "high_warned": 255,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 134.61305000000002,
+            "scored": 32444,
+            "alerts": 275,
+            "minutes_warned": 94350,
+            "minutes_outside": 90525,
+            "unmatched_alerts": 219,
+            "unknown": 0,
+            "missed": 99,
+            "timing": {
+              "0": {
+                "early": 55,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 55,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 54,
+                "late": 2,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "adapted": {
+          "mae_kw": 16.90737256662091,
+          "q98_loss": 0.9905088274608049,
+          "coverage": 0.9890888916286524,
+          "warning_steps": 6112,
+          "high_steps": 274,
+          "high_warned": 256,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 134.61305000000002,
+            "scored": 32444,
+            "alerts": 430,
+            "minutes_warned": 91680,
+            "minutes_outside": 87840,
+            "unmatched_alerts": 372,
+            "unknown": 0,
+            "missed": 97,
+            "timing": {
+              "0": {
+                "early": 58,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 58,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 57,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "sha256": "0f71f39fadf674a7c9e59367b9409caaf50ccab9fd33e9d62244ef3ec62a8fdd",
+          "frozen_mae": 12.665617291197444,
+          "adapted_mae": 17.264847912967465,
+          "curve": [
+            {
+              "train": 0.037643544375896454,
+              "validation": null
+            },
+            {
+              "train": 0.03357631713151932,
+              "validation": null
+            },
+            {
+              "train": 0.0327269546687603,
+              "validation": null
+            },
+            {
+              "train": 0.032684579491615295,
+              "validation": null
+            },
+            {
+              "train": 0.03149471804499626,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "sha256": "dedb75600dec005347a6382f270b30f93e4310106ff40dbcd4a6824d70bf2220",
+          "frozen_mae": 12.495495797329728,
+          "adapted_mae": 17.177470282503013,
+          "curve": [
+            {
+              "train": 0.038910508155822754,
+              "validation": null
+            },
+            {
+              "train": 0.034779492765665054,
+              "validation": null
+            },
+            {
+              "train": 0.03349362313747406,
+              "validation": null
+            },
+            {
+              "train": 0.032852903008461,
+              "validation": null
+            },
+            {
+              "train": 0.031255342066287994,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "sha256": "dcc63d8cba72c0b85e69352a2385f603cba96a0519da672087409d46ff144af0",
+          "frozen_mae": 11.887091386629866,
+          "adapted_mae": 16.711593372516283,
+          "curve": [
+            {
+              "train": 0.03712371736764908,
+              "validation": null
+            },
+            {
+              "train": 0.0321977399289608,
+              "validation": null
+            },
+            {
+              "train": 0.03277069330215454,
+              "validation": null
+            },
+            {
+              "train": 0.03100767359137535,
+              "validation": null
+            },
+            {
+              "train": 0.031036874279379845,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "network": "urban6_2034",
+      "scale_kw": 96.27843229166666,
+      "threshold_kw": 156.59844999999999,
+      "offset_kw": 31.77339758300782,
+      "n": 32444,
+      "models": {
+        "persistence": {
+          "mae_kw": 15.593369806435705,
+          "q98_loss": 1.2531640512883748,
+          "coverage": 0.9901984958698065,
+          "warning_steps": 4181,
+          "high_steps": 251,
+          "high_warned": 224,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 156.59844999999999,
+            "scored": 32444,
+            "alerts": 710,
+            "minutes_warned": 62715,
+            "minutes_outside": 59355,
+            "unmatched_alerts": 638,
+            "unknown": 0,
+            "missed": 69,
+            "timing": {
+              "0": {
+                "early": 72,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 72,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 70,
+                "late": 2,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "weekly": {
+          "mae_kw": 17.883928461348788,
+          "q98_loss": 1.4521596775983245,
+          "coverage": 0.9845580076439403,
+          "warning_steps": 4775,
+          "high_steps": 251,
+          "high_warned": 200,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 156.59844999999999,
+            "scored": 32444,
+            "alerts": 744,
+            "minutes_warned": 71625,
+            "minutes_outside": 68625,
+            "unmatched_alerts": 658,
+            "unknown": 0,
+            "missed": 55,
+            "timing": {
+              "0": {
+                "early": 86,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 86,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 84,
+                "late": 2,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "frozen": {
+          "mae_kw": 15.688663856404556,
+          "q98_loss": 1.752659678263362,
+          "coverage": 0.9241462211811121,
+          "warning_steps": 2523,
+          "high_steps": 251,
+          "high_warned": 181,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 156.59844999999999,
+            "scored": 32444,
+            "alerts": 231,
+            "minutes_warned": 37845,
+            "minutes_outside": 35130,
+            "unmatched_alerts": 175,
+            "unknown": 0,
+            "missed": 85,
+            "timing": {
+              "0": {
+                "early": 56,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 56,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 53,
+                "late": 3,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "recalibrated": {
+          "mae_kw": 15.688663856404556,
+          "q98_loss": 1.374877722364358,
+          "coverage": 0.9913697447910246,
+          "warning_steps": 5519,
+          "high_steps": 251,
+          "high_warned": 237,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 156.59844999999999,
+            "scored": 32444,
+            "alerts": 281,
+            "minutes_warned": 82785,
+            "minutes_outside": 79230,
+            "unmatched_alerts": 218,
+            "unknown": 0,
+            "missed": 78,
+            "timing": {
+              "0": {
+                "early": 63,
+                "late": 0,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 63,
+                "late": 0,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 62,
+                "late": 1,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        },
+        "adapted": {
+          "mae_kw": 24.175946313714668,
+          "q98_loss": 1.3154479654329625,
+          "coverage": 0.993280729873012,
+          "warning_steps": 6227,
+          "high_steps": 251,
+          "high_warned": 232,
+          "violations": 0,
+          "warned_violations": 0,
+          "events": {
+            "limit_kw": 156.59844999999999,
+            "scored": 32444,
+            "alerts": 401,
+            "minutes_warned": 93405,
+            "minutes_outside": 89925,
+            "unmatched_alerts": 342,
+            "unknown": 0,
+            "missed": 82,
+            "timing": {
+              "0": {
+                "early": 58,
+                "late": 1,
+                "median_advance_min": 45.0
+              },
+              "5": {
+                "early": 58,
+                "late": 1,
+                "median_advance_min": 40.0
+              },
+              "15": {
+                "early": 57,
+                "late": 2,
+                "median_advance_min": 30.0
+              }
+            }
+          }
+        }
+      },
+      "seeds": [
+        {
+          "seed": 0,
+          "sha256": "0f71f39fadf674a7c9e59367b9409caaf50ccab9fd33e9d62244ef3ec62a8fdd",
+          "frozen_mae": 16.125655337350228,
+          "adapted_mae": 24.36668760687972,
+          "curve": [
+            {
+              "train": 0.044158827513456345,
+              "validation": null
+            },
+            {
+              "train": 0.0397694893181324,
+              "validation": null
+            },
+            {
+              "train": 0.03933728486299515,
+              "validation": null
+            },
+            {
+              "train": 0.03847251459956169,
+              "validation": null
+            },
+            {
+              "train": 0.03777465224266052,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "sha256": "dedb75600dec005347a6382f270b30f93e4310106ff40dbcd4a6824d70bf2220",
+          "frozen_mae": 15.908808440251445,
+          "adapted_mae": 23.89615133865699,
+          "curve": [
+            {
+              "train": 0.04542821645736694,
+              "validation": null
+            },
+            {
+              "train": 0.04108715057373047,
+              "validation": null
+            },
+            {
+              "train": 0.03942711278796196,
+              "validation": null
+            },
+            {
+              "train": 0.03943035379052162,
+              "validation": null
+            },
+            {
+              "train": 0.03776009380817413,
+              "validation": null
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "sha256": "dcc63d8cba72c0b85e69352a2385f603cba96a0519da672087409d46ff144af0",
+          "frozen_mae": 15.338440625487463,
+          "adapted_mae": 24.436209175976177,
+          "curve": [
+            {
+              "train": 0.043131113052368164,
+              "validation": null
+            },
+            {
+              "train": 0.03953113779425621,
+              "validation": null
+            },
+            {
+              "train": 0.0393974632024765,
+              "validation": null
+            },
+            {
+              "train": 0.03711714968085289,
+              "validation": null
+            },
+            {
+              "train": 0.0369756817817688,
+              "validation": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

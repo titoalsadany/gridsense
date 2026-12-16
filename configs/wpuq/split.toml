@@ -1,0 +1,15 @@
+# WPuQ time splits (spec docs/specs/2026-12-14-meters-wpuq-loader.md, call (a), approved 2026-12-14).
+# Dates are inclusive, UTC: a part runs from 00:00 of its first date to 23:45 of its last date.
+# Loaded and validated by gridsense.wpuq.split(name).
+
+# Main: the honest "deploy into a changed world" case; the whole test period is in the COVID-19 period.
+[main]
+train = ["2018-05-01", "2019-12-31"]
+validation = ["2020-01-01", "2020-03-31"]
+test = ["2020-04-01", "2020-12-31"]
+
+# Pre-COVID check: test ends before people stayed at home (March 2020).
+[precovid]
+train = ["2018-05-01", "2019-08-31"]
+validation = ["2019-09-01", "2019-10-31"]
+test = ["2019-11-01", "2020-02-29"]

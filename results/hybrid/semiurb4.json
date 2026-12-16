@@ -1,0 +1,26 @@
+{
+  "validation": {
+    "steps_checked": 4,
+    "pandapower_failed": 0,
+    "fast_not_converged": 0,
+    "max_abs_diff_vm_pu": 1.9092293301881114e-09,
+    "max_abs_diff_line_loading_pct": 3.191304774219361e-06,
+    "max_abs_diff_trafo_loading_pct": 1.529141995249006e-06
+  },
+  "annual": {
+    "steps": 35136,
+    "max_import_kw": 117.50705769812298,
+    "min_import_kw": 12.108144181997016,
+    "peak_kva": 121.62623334456914,
+    "trafo_pct": 30.406558336142282,
+    "line_pct": 40.85332560146156,
+    "min_pu": 0.9793905311864074,
+    "max_pu": 1.0,
+    "transformer_over": 0,
+    "line_over": 0,
+    "undervoltage": 0,
+    "overvoltage": 0,
+    "breach_steps": 0,
+    "loss_kwh": 12980.43623517612
+  }
+}

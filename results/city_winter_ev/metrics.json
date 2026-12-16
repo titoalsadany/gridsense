@@ -1,0 +1,288 @@
+{
+  "study": "city_winter_ev",
+  "network": "urban6",
+  "simbench_code": "1-LV-urban6--0-sw",
+  "data_source": "SimBench 1-LV-urban6--0-sw via the simbench package 1.6.1",
+  "grid": {
+    "buses": 59,
+    "lines": 57,
+    "loads": 111,
+    "pv_units": 5,
+    "trafo_kva": 630.0
+  },
+  "evs": 82,
+  "ev_energy_wanted_kwh": 170840.8656173261,
+  "powerflow": {
+    "steps_per_run": 35136,
+    "fast_solver_converged_all": true,
+    "validation_vs_pandapower": {
+      "steps_checked": 41,
+      "pandapower_failed": 0,
+      "fast_not_converged": 0,
+      "max_abs_diff_vm_pu": 3.511076096529564e-09,
+      "max_abs_diff_line_loading_pct": 4.2549657557344744e-06,
+      "max_abs_diff_trafo_loading_pct": 2.6245637982924563e-06
+    }
+  },
+  "forecast": {
+    "15min": {
+      "persistence": {
+        "mae": 1.7427674088074212,
+        "rmse": 2.626264308439659
+      },
+      "seasonal_week": {
+        "mae": 2.931358257859406,
+        "rmse": 4.2505724758772265
+      },
+      "gradient_boosting": {
+        "mae": 1.5356466128764148,
+        "rmse": 2.325382146782988
+      },
+      "pseudo_worst_case_q95": {
+        "coverage": 0.9300957822214754,
+        "mean_margin": 2.961410102936603
+      }
+    },
+    "60min": {
+      "persistence": {
+        "mae": 3.4880968232628415,
+        "rmse": 5.151740094710827
+      },
+      "seasonal_week": {
+        "mae": 2.932544715814045,
+        "rmse": 4.251621899505494
+      },
+      "gradient_boosting": {
+        "mae": 2.0942267442201037,
+        "rmse": 3.1017181230820476
+      },
+      "pseudo_worst_case_q95": {
+        "coverage": 0.9061869535978481,
+        "mean_margin": 3.6057318443911277
+      }
+    }
+  },
+  "risk_warnings": {
+    "15min": {
+      "point_forecast": {
+        "threshold": 80,
+        "steps_above": 0,
+        "precision": null,
+        "recall": null,
+        "events": 0,
+        "events_warned": 0,
+        "median_lead_minutes": null,
+        "events_early": 0,
+        "events_late": 0,
+        "events_missed": 0,
+        "events_onset_unknown": 0,
+        "median_lead_min": "n/a (0 early)",
+        "false_alarms": 0,
+        "false_alarms_per_30d": 0.0
+      },
+      "pseudo_worst_case_q95": {
+        "threshold": 80,
+        "steps_above": 0,
+        "precision": null,
+        "recall": null,
+        "events": 0,
+        "events_warned": 0,
+        "median_lead_minutes": null,
+        "events_early": 0,
+        "events_late": 0,
+        "events_missed": 0,
+        "events_onset_unknown": 0,
+        "median_lead_min": "n/a (0 early)",
+        "false_alarms": 0,
+        "false_alarms_per_30d": 0.0
+      },
+      "persistence": {
+        "threshold": 80,
+        "steps_above": 0,
+        "precision": null,
+        "recall": null,
+        "events": 0,
+        "events_warned": 0,
+        "median_lead_minutes": null,
+        "events_early": 0,
+        "events_late": 0,
+        "events_missed": 0,
+        "events_onset_unknown": 0,
+        "median_lead_min": "n/a (0 early)",
+        "false_alarms": 0,
+        "false_alarms_per_30d": 0.0
+      }
+    },
+    "60min": {
+      "point_forecast": {
+        "threshold": 80,
+        "steps_above": 0,
+        "precision": null,
+        "recall": null,
+        "events": 0,
+        "events_warned": 0,
+        "median_lead_minutes": null,
+        "events_early": 0,
+        "events_late": 0,
+        "events_missed": 0,
+        "events_onset_unknown": 0,
+        "median_lead_min": "n/a (0 early)",
+        "false_alarms": 0,
+        "false_alarms_per_30d": 0.0
+      },
+      "pseudo_worst_case_q95": {
+        "threshold": 80,
+        "steps_above": 0,
+        "precision": null,
+        "recall": null,
+        "events": 0,
+        "events_warned": 0,
+        "median_lead_minutes": null,
+        "events_early": 0,
+        "events_late": 0,
+        "events_missed": 0,
+        "events_onset_unknown": 0,
+        "median_lead_min": "n/a (0 early)",
+        "false_alarms": 0,
+        "false_alarms_per_30d": 0.0
+      },
+      "persistence": {
+        "threshold": 80,
+        "steps_above": 0,
+        "precision": null,
+        "recall": null,
+        "events": 0,
+        "events_warned": 0,
+        "median_lead_minutes": null,
+        "events_early": 0,
+        "events_late": 0,
+        "events_missed": 0,
+        "events_onset_unknown": 0,
+        "median_lead_min": "n/a (0 early)",
+        "false_alarms": 0,
+        "false_alarms_per_30d": 0.0
+      }
+    }
+  },
+  "anomaly_detection": {
+    "isolation_forest": {
+      "precision": 0.18903318903318903,
+      "recall": 0.6822916666666666,
+      "f1": 0.296045197740113,
+      "false_alarm_rate": 0.08400597907324364,
+      "recall_by_type": {
+        "unregistered_pv": 0.40816326530612246,
+        "load_step": 1.0,
+        "stuck_meter": 0.9428571428571428,
+        "unregistered_ev": 0.8823529411764706,
+        "outage": 0.3333333333333333
+      },
+      "meter_days": 6882,
+      "anomalous_meter_days": 192
+    },
+    "rolling_zscore_baseline": {
+      "precision": 0.13161764705882353,
+      "recall": 0.9322916666666666,
+      "f1": 0.2306701030927835,
+      "false_alarm_rate": 0.1765321375186846,
+      "recall_by_type": {
+        "unregistered_pv": 0.7959183673469388,
+        "load_step": 1.0,
+        "stuck_meter": 1.0,
+        "unregistered_ev": 0.9117647058823529,
+        "outage": 1.0
+      },
+      "meter_days": 6882,
+      "anomalous_meter_days": 192
+    }
+  },
+  "charging": {
+    "today_no_ev": {
+      "peak_trafo_loading_pct": 30.62120478839363,
+      "min_voltage_pu": 0.9822296321034892,
+      "peak_line_loading_pct": 27.532990014271995,
+      "hours_trafo_over_limit": 0.0,
+      "hours_trafo_above_alarm": 0.0,
+      "hours_voltage_below_limit": 0.0,
+      "hours_any_violation": 0.0,
+      "ev_energy_delivered_kwh": 0.0,
+      "ev_energy_unmet_kwh": 0.0,
+      "all_steps_converged": true
+    },
+    "uncontrolled": {
+      "peak_trafo_loading_pct": 58.929542637026486,
+      "min_voltage_pu": 0.9719587225784536,
+      "peak_line_loading_pct": 61.726356374917245,
+      "hours_trafo_over_limit": 0.0,
+      "hours_trafo_above_alarm": 0.0,
+      "hours_voltage_below_limit": 0.0,
+      "hours_any_violation": 0.0,
+      "ev_energy_delivered_kwh": 170840.8656173261,
+      "ev_energy_unmet_kwh": 0.0,
+      "all_steps_converged": true
+    },
+    "smart_forecast": {
+      "peak_trafo_loading_pct": 30.62120478839363,
+      "min_voltage_pu": 0.9822296321034892,
+      "peak_line_loading_pct": 27.532990014271995,
+      "hours_trafo_over_limit": 0.0,
+      "hours_trafo_above_alarm": 0.0,
+      "hours_voltage_below_limit": 0.0,
+      "hours_any_violation": 0.0,
+      "ev_energy_delivered_kwh": 170495.16395808628,
+      "ev_energy_unmet_kwh": 1.337396859923956e-11,
+      "all_steps_converged": true
+    },
+    "smart_perfect_information": {
+      "peak_trafo_loading_pct": 30.62120478839363,
+      "min_voltage_pu": 0.9822296321034892,
+      "peak_line_loading_pct": 27.532990014271995,
+      "hours_trafo_over_limit": 0.0,
+      "hours_trafo_above_alarm": 0.0,
+      "hours_voltage_below_limit": 0.0,
+      "hours_any_violation": 0.0,
+      "ev_energy_delivered_kwh": 170543.71112083405,
+      "ev_energy_unmet_kwh": 1.3197554160626623e-11,
+      "all_steps_converged": true
+    }
+  },
+  "config": {
+    "name": "city_winter_ev",
+    "network": "urban6",
+    "seed": 42,
+    "limits": {
+      "min_voltage_pu": 0.95,
+      "max_trafo_loading_pct": 100,
+      "max_line_loading_pct": 100
+    },
+    "risk": {
+      "alarm_trafo_loading_pct": 80
+    },
+    "ev": {
+      "ev_share": 0.8,
+      "charger_kw": 11.0,
+      "arrival_mean_h": 18.0,
+      "arrival_std_h": 1.5,
+      "departure_mean_h": 7.0,
+      "departure_std_h": 0.75,
+      "daily_km_median": 35.0,
+      "daily_km_sigma": 0.5,
+      "kwh_per_km": 0.18,
+      "battery_kwh": 60.0,
+      "plug_in_probability": 0.8
+    },
+    "forecast": {
+      "horizons_steps": [
+        1,
+        4
+      ],
+      "train_until_day": 273,
+      "validate_until_day": 304
+    },
+    "anomaly": {
+      "rate": 0.03,
+      "contamination": 0.03
+    }
+  },
+  "runtime_s": 40.6
+}

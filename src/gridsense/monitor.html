@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridSense · Anomaly review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,4vw,70px);max-width:1450px;background:#0a1012;color:#edf6f5;font:15px/1.5 Inter,Segoe UI,sans-serif}
+header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #293638;padding-bottom:18px}strong{font-size:23px;letter-spacing:-.7px}b,em{color:#44dcbe;font-style:normal}small,label{color:#aec2c3;font-size:13px}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:20px 0 0}h2{font-size:18px;margin:0}p{margin:6px 0 14px}button,select,input{font:inherit;border:1px solid #3b5055;border-radius:8px;background:#162528;color:inherit;min-height:44px;padding:8px 13px}button,select{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover,button:focus-visible,select:focus-visible{outline:2px solid #c0f9ea}button.primary,button[aria-pressed=true]{background:#45dabc;color:#0b211f;font-weight:650}section{border:1px solid #26373b;border-radius:14px;background:#101b1e;padding:18px;margin:14px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stats div{padding:14px;background:#142326;border-radius:10px}.stats b{font-size:25px;display:block}.cols{display:grid;grid-template-columns:1.04fr 1fr;gap:15px}.cols section{min-width:0}#scroll{overflow:auto;max-height:478px;margin:14px 0}#grid{min-width:500px;display:grid;grid-template-columns:65px repeat(28,1fr);gap:3px;align-items:center;font-size:11px;color:#acc3c4}#grid button{min-height:0;padding:0;border:0;border-radius:3px;height:16px;background:#24453f}#grid .gap{background:repeating-linear-gradient(45deg,#617279 0 3px,#37494e 3px 6px)}#grid .flag{background:#ffae55}#grid .marked{box-shadow:inset 0 0 0 2px #52efcb}#grid .active{outline:2px solid white}#grid .empty{background:#0b1011}#grid button:hover{outline:2px solid white}#grid .both{background:linear-gradient(135deg,#ffae55 50%,#77898e 50%)}.amber{color:#ffb566}.muted{color:#a6babc}svg{width:100%;display:block}#reason{min-height:44px}.actions{display:flex;gap:8px;flex-wrap:wrap}footer{font-size:13px;color:#9eb4b6}.blind .cols{grid-template-columns:minmax(0,800px);justify-content:center}.blind .live{display:none}#hint{color:#ffd69c}
+@media(max-width:980px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.cols section{margin-bottom:0}body{padding:14px}}
+</style>
+<header><strong>Grid<b>Sense</b>　<small>WPuQ　 /　 HOUSEHOLD POWER</small></strong><div class="actions"><button id="mode">Blind review</button><button id="save" class="primary">Export labels</button></div></header>
+<h1 id="title">Anomaly monitor</h1><p class="muted" id="subtitle"></p>
+<div class="line live"><nav><button id="older" aria-label="Previous 28 days">←</button><input id="date" type="date" aria-label="Last day of replay"><button id="newer" aria-label="Next 28 days">→</button></nav><select id="filter" aria-label="Filter meter days"></select></div>
+<div class="stats live" id="stats"></div>
+<div class="cols"><section class="live"><div class="line"><h2>28-day history</h2><small id="range"></small></div>
+<div id="scroll"><div id="grid"></div></div>
+<small><b>■</b> Reviewed　<span class="amber">■</span> Alert　▧ Missing　◩ Both　· Dark green = no alert</small>
+<p><small>Use the date and home selectors or choose a cell. Grey stripes indicate missing readings, including full days. Thresholds were set before this replay.</small></p></section>
+<section><div class="line"><h2 id="who"></h2><select id="house" class="live" aria-label="Choose household"></select><small id="position"></small></div>
+<p class="muted" id="stamp"></p><div class="line"><small><b>━ Measured kW</b>　┄ Prior 28-day slot median</small></div>
+<svg id="plot" viewBox="0 0 570 262" role="img" aria-label="Measured and expected active power over a UTC day"></svg>
+<p id="reason"></p>
+<div class="actions"><button id="prev">← Previous</button><button id="next">Next →</button><button class="live" id="jump">Next alert</button></div>
+<hr style="border:0;border-top:1px solid #304244;margin:18px 0">
+<h2>Review decision</h2><p><small>Classify the observed pattern. Confirmation does not establish equipment failure.</small></p>
+<div class="actions" id="choices"><button data-v="confirmed">Confirm unusual</button><button data-v="normal">Normal</button><button data-v="uncertain">Uncertain</button><button data-v="reset">Reset</button></div>
+<p id="status" role="status"></p><small id="hint"></small>
+</section></div>
+<footer>Local historical replay · Household net active power excludes the separately metered heat pump. All times UTC. Readings are available at interval end. The screen shows complete days. Run <span id="run"></span>.</footer>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s), rows=data.rows, q=data.queue, N=new Set(rows.map(r=>r.date)).size, H=rows.length/N, key='gs5-'+data.run;
+let answers={},end=N-1,selected=0,blind=false,pos=0;
+try{answers=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const labels={monitor:'All alerts',missing:'Missing readings',flat:'Stuck reading',zero_run:'Zero run',daytime_export:'Daytime export',sustained:'Sustained increase',combined:'Statistical alerts',seasonal:'Seasonal deviation',residual:'Forecast residual',forest:'Isolation Forest'};
+const has=(i,k='monitor')=>k in rows[i].reason, done=i=>answers[i]&&answers[i]!=='reset';
+for(let [k,v] of Object.entries(labels)) $('filter').add(new Option(v,k));
+for(let j=0;j<H;j++)$('house').add(new Option(rows[j*N].home,j));
+$('date').min=rows[0].date;$('date').max=rows[N-1].date;$('run').textContent=data.run;
+function clock(t){return String(Math.floor(t/4)).padStart(2,'0')+':'+String(t%4*15).padStart(2,'0')}
+function graph(i){
+let y=data.actual[i],m=data.expected[i],v=[...y,...m].filter(Number.isFinite),lo=Math.min(0,...v),hi=Math.max(.5,...v),X=t=>50+t*5.2,Y=x=>216-184*(x-lo)/(hi-lo);
+let html='';
+for(let n=0;n<5;n++){
+ let a=lo+(hi-lo)*n/4,b=Y(a);
+ html+='<path d="M50 '+b+'H550" stroke="#304347"/><text x="3" y="'+(b+4)+'" fill="#abc0c4">'+a.toFixed(2)+'</text>';
+ html+='<text x="'+(X(n*24)-13)+'" y="243" fill="#abc0c4">'+(n*6)+'h</text>'
+}
+for(let [a,color] of [[m,'#9bafb4'],[y,'#44dcbe']]){
+ let d='';a.forEach((v,t)=>{if(v!==null)d+=(t&&a[t-1]!==null?'L':'M')+X(t)+' '+Y(v)+'h1 '});
+ html+='<path d="'+d+'" stroke="'+color+'" stroke-width="2.2" fill="none" '+(a===m?'stroke-dasharray="5 4"':'')+'/>'
+}
+y.forEach((v,t)=>{html+='<rect x="'+X(t)+'" y="25" width="5.2" height="191" fill="'+(v===null?'#62767b66':'transparent')+'"><title>'+clock(t)+' UTC · '+(v===null?'Unavailable':v+' kW')+'</title></rect>'});
+$('plot').innerHTML=html
+}
+function draw(){
+ document.body.className=blind?'blind':'';
+ $('mode').textContent=blind?'Return to monitor':'Blind review';
+ $('mode').disabled=!q.length;
+ $('title').textContent=blind?'Blind review':'Anomaly monitor';
+ $('subtitle').textContent=blind?'Random mix of alerted and unflagged days. Detector output is hidden.':H+' homes · Measured data · Retrospective replay';
+ let i=blind?q[pos]:selected,r=rows[i],k=$('filter').value;
+ if(!blind){
+ $('date').value=rows[end].date;$('house').value=Math.floor(i/N);
+ let first=Math.max(0,end-27),list=[],cells='';
+ $('range').textContent=rows[first].date+' — '+rows[end].date;
+ $('older').disabled=end===0;$('newer').disabled=end===N-1;
+ for(let j=-1;j<H;j++){
+ cells+='<span>'+(j<0?'UTC':rows[j*N].home)+'</span>';
+ for(let d=end-27;d<=end;d++){
+ if(d<0){cells+='<span></span>';continue}
+ if(j<0){cells+='<span>'+rows[d].date.slice(-2)+'</span>';continue}
+ let ix=j*N+d,u=rows[ix];list.push(ix);
+ let code=(has(ix,k)?(u.missing?'both':'flag'):(u.missing?'gap':''))+(done(ix)?' marked':'')+(ix===i?' active':'');
+ let text=u.home+' '+u.date+' · '+u.missing+' missing'+(has(ix,k)?' · Alert':'');
+ cells+='<button class="'+code+'" data-i="'+ix+'" title="'+text+'" aria-label="'+text+'"></button>'
+ }}
+ $('grid').innerHTML=cells;
+ let count=list.filter(a=>has(a,k)).length;
+ $('stats').innerHTML=[['Meter-days',list.length],['Selected alerts',count],['Missing intervals',list.reduce((s,j)=>s+rows[j].missing,0)],['Reviewed days',list.filter(done).length]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('');
+ $('jump').disabled=!count
+ }
+ $('who').textContent=blind?'Sample '+(pos+1)+' / '+q.length:r.home;
+ $('position').textContent=blind?q.filter(done).length+' reviewed':'';
+ $('stamp').textContent=r.date+' UTC · '+(96-r.missing)+'/96 readings'+(r.known_pv?' · Known PV':'');
+ graph(i);
+ let why=Object.entries(r.reason).filter(([a])=>!['monitor','rules','monitor_v1'].includes(a)).map(([a,t])=>labels[a]+' '+clock(t+1));
+ $('reason').textContent=blind?'Inspect this day against its historical profile.':(has(i)?'First alert '+clock(r.reason.monitor+1)+' UTC. ':'No monitor alert. ')+why.join(' · ');
+ $('prev').disabled=blind?pos===0:i%N===0;$('next').disabled=blind?pos===q.length-1:i%N===end;
+ for(let b of $('choices').children)b.setAttribute('aria-pressed',String(answers[i]===b.dataset.v&&done(i)||false));
+ $('status').textContent=done(i)?'Decision saved in this session · '+answers[i]:'Awaiting review';
+}
+function move(d){if(blind)pos+=d;else{selected+=d;if(selected%N<end-27)end=selected%N}draw()}
+function windowEnd(d){end=Math.max(0,Math.min(N-1,d));selected=Math.floor(selected/N)*N+end;draw()}
+$('date').onchange=e=>{let d=rows.findIndex(r=>r.date===e.target.value);if(d>=0)windowEnd(d);else draw()};
+$('older').onclick=()=>windowEnd(end-28);$('newer').onclick=()=>windowEnd(end+28);
+$('grid').onclick=e=>{if(e.target.dataset.i){selected=+e.target.dataset.i;draw()}};
+$('house').onchange=e=>{selected=+e.target.value*N+selected%N;draw()};$('filter').onchange=draw;
+$('jump').onclick=()=>{for(let n=1;n<=rows.length;n++){let i=(selected+n)%rows.length;if(i%N<=end&&i%N>end-28&&has(i,$('filter').value)){selected=i;draw();break}}};
+$('mode').onclick=()=>{blind=!blind;draw()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('choices').onclick=e=>{if(!e.target.dataset.v)return;answers[blind?q[pos]:selected]=e.target.dataset.v;try{localStorage.setItem(key,JSON.stringify(answers))}catch{$('hint').textContent='Export labels before closing. Browser storage unavailable.'}draw()};
+$('save').onclick=()=>{let file='run,index,decision\n'+Object.entries(answers).map(([i,v])=>[data.run,i,v].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/csv'}));a.download='labels.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+selected=N-1;draw();$('jump').click()
+</script></html>

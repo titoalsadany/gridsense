@@ -1,0 +1,14 @@
+# district: forecasting on measured WPuQ data (spec docs/specs/2026-12-14-district-wpuq-forecasting.md).
+# python -m gridsense forecast run configs/forecast/district_wpuq.toml
+study = "district_wpuq"
+source = "wpuq"
+windows = ["main", "precovid"]          # split names from configs/wpuq/split.toml; main is the headline
+peaks_not_comparable = ["precovid"]   # validation Sep-Oct vs winter test: its p99 is no peak level (Mohamed, 2026-12-15)
+targets = ["transformer", "home_total", "home_household", "heat_pump"]
+intervals_min = [15]
+horizons_min = [15, 60, 1440]
+levels = [0.98, 0.95]                   # plus "matched": validation success equal to pwcf's
+models = ["persistence", "seasonal_week", "pwcf", "slot_extreme_28d", "gbm_point", "gbm_quantile", "gbm_conformal",
+          "pwcf_conformal", "gbm_quantile_perfect_weather", "gbm_conformal_perfect_weather"]
+seed = 0
+max_train_rows = 200000

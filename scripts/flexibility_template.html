@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridSense · Future grids</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;background:#0a1114;color:#e5efee;font:16px/1.55 Inter,Segoe UI,sans-serif;padding:26px 4vw}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #264046;padding-bottom:18px}strong{font-size:23px}b,em{color:#46dbbd;font-style:normal}small,label{color:#b4caca;font-size:14px}h1{font-size:clamp(28px,4.2vw,45px);letter-spacing:-1.3px;line-height:1.13;margin:30px 0 14px}h2{font-size:21px;margin:0 0 10px}p{max-width:84ch;margin:10px 0 16px}select{font:inherit;background:#15272b;color:#effaf8;border:1px solid #506b70;padding:10px;border-radius:8px;display:block;width:100%;margin-top:5px;min-height:44px}label{flex:1;min-width:210px}section{border:1px solid #2a4147;padding:clamp(14px,2.4vw,25px);border-radius:16px;background:#101b20;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}.stats div{padding:15px;background:#182c31;border-radius:9px}.stats b{font-size:clamp(22px,3vw,30px);display:block}.gold{color:#f6b96f}svg,img{width:100%;display:block}input{width:100%;accent-color:#46dbbd;min-height:40px}summary{cursor:pointer;color:#46dbbd;padding:10px 0}#note{border-left:3px solid #f6b96f;padding-left:14px}footer{color:#a7bdc1;font-size:14px}option{color:white}#outcome{font-size:18px}
+</style>
+<header><strong>Grid<b>Sense</b></strong><small>06　/　FUTURE GRIDS　 ·　SIMULATION</small></header>
+<h1>Can charging later ease the evening peak?</h1>
+<p>In the rural 2034 scenario, delaying some EV charging lowered the highest demand by <b>9.2%</b>. Every car still got its planned overnight energy by 7 a.m. The original grid already had spare capacity.</p>
+<section><div class="row"><label>Choose a grid<select id="grid"><option value="rural3_2034">Rural · 2034</option><option value="rural3_2024">Rural · 2024</option><option value="rural3">Rural · Base</option><option value="urban6_2034">Urban · 2034</option><option value="urban6_2024">Urban · 2024</option><option value="urban6">Urban · Base</option><option value="rural3_2034_double">Rural · Extra stress ×2</option><option value="urban6_2034_double">Urban · Extra stress ×2</option></select></label>
+<label>Choose when to delay charging<select id="policy"></select></label></div>
+<div class="stats" id="stats"></div><p id="outcome" aria-live="polite"></p>
+<div class="row"><small id="date"></small><small><span class="gold">━ Original</span>　<b>━ Selected schedule</b></small></div>
+<svg viewBox="0 0 820 280" id="plot" role="img" aria-label="Demand around the original peak in kilowatts"></svg>
+<small>24 hours around the original peak. The cards use the whole comparison period after the first four weeks. kW measures how fast energy is used. kWh measures the amount of energy.</small>
+<p id="note"></p></section>
+<section><h2>Which devices add the most demand?</h2>
+<p>Keep the 2024 grid and solar panels fixed. Add some of the extra heat pumps and chargers found in the 2034 case. Each step uses three installation orders.</p>
+<label for="share">Share of extra devices　<b id="pct"></b></label><input id="share" type="range" min="0" max="10" value="10" step="1">
+<div class="row" id="levels"></div><p>In the rural grid, adding just heat pumps raised peak transformer use from 56.0% to 62.2%. Adding just chargers raised it to 58.8%.</p>
+<img alt="Annual peak transformer loading and adoption steps" src="data:image/png;base64,/*CHART*/"></section>
+<section><h2>Which forecast helped?</h2><p>Using the last reading gave the smallest average error on all six grids. The more cautious neural forecast was useful for deciding when to delay charging. In rural 2034, it moved 43% less energy than the evening rule and reached the same peak.</p>
+<details><summary>How the comparison works</summary><p>Each original schedule uses the grid’s existing home chargers. I assumed each car can wait between 6 p.m. and 7 a.m. The simple evening rule delays charging from 6 to 10 p.m. Forecast rules postpone charging if predicted demand is above the first four weeks’ 95th percentile. A deadline override ensures each request is served. If readings are missing in the telemetry experiment, the system skips new forecast-based delays until it has a complete week of data.</p><p>The 60-minute index forecast leaves 45 minutes until the next target starts because the meter reports a 15-minute average. The stress cases double non-charging consumption and leave solar generation and charging requests unchanged.</p></details>
+<details><summary>What the results cannot tell us</summary><p>These are scenarios based on a shared simulated year. A household may have a different schedule in practice. The model assumes balanced phases and excludes home batteries. The cautious forecast was explored after the central forecast missed the charging opportunities. Independent field testing is still needed.</p></details></section>
+<footer>GridSense · SimBench rural3 and urban6 · AC power flow cross-checked against pandapower · No live equipment connected.</footer>
+<script>
+const data=/*CASES*/,steps=/*STEPS*/;
+const $=id=>document.getElementById(id);
+const names={original:'Original schedule',evening:'Fixed evening rule',persistence:'Latest reading',adapted:'Neural forecast',upper:'Cautious neural forecast',telemetry_gaps:'Cautious forecast with data gaps'};
+function choices(){
+ const d=data[$('grid').value],sel=$('policy'),previous=sel.value;
+ sel.replaceChildren();for(const id of ['original',...Object.keys(d.methods)])sel.add(new Option(names[id],id));
+ sel.value=d.methods[previous]?previous:(d.methods.upper?'upper':d.methods.evening?'evening':'original');
+ draw()
+}
+function draw(){
+ const key=$('grid').value,d=data[key],m=d.methods[$('policy').value]||{ac:d.baseline,energy:0,profile:d.original,rebound:0},a=m.ac;
+ const before=d.baseline.max_import_kw,after=a.max_import_kw;
+ $('stats').innerHTML=[['Original peak',before.toFixed(1)+' kW'],['Selected peak',after.toFixed(1)+' kW'],['Peak transformer use',a.trafo_pct.toFixed(1)+'%'],['Energy moved',m.energy.toFixed(0)+' kWh']].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('');
+ $('outcome').textContent=d.hls?(Math.abs(before-after)<.05?'The peak stayed the same.':'The peak fell by '+(before-after).toFixed(1)+' kW.')+' The schedule met all modelled overnight deadlines.':'No home chargers were available to move in this scenario.';
+ $('date').textContent='Starting '+d.start+' · simulation clock';
+ $('note').textContent=(key.endsWith('double')?'Artificial stress test. ':'')+(a.breach_steps?a.breach_steps+' quarter-hours outside limits, compared with '+d.baseline.breach_steps+' originally.':'No voltage or loading limit was crossed.')+' Largest increase at a later time across the comparison period: '+m.rebound.toFixed(1)+' kW.';
+ const all=d.original.concat(m.profile),low=Math.floor(Math.min(0,...all)/50)*50,high=Math.ceil(Math.max(...all)/50)*50;
+ const X=i=>54+i*7.7,Y=v=>229-205*(v-low)/(high-low);
+ let svg='';
+ for(let i=0;i<5;i++){let v=low+(high-low)*i/4;svg+='<path d="M54 '+Y(v)+'H793" stroke="#304347"/><text x="6" y="'+(Y(v)+5)+'" fill="#b4caca">'+Math.round(v)+'</text><text x="'+(X(i*24)-13)+'" y="259" fill="#b4caca">'+i*6+'h</text>'}
+ for(const [a,c] of [[d.original,'#f6b96f'],[m.profile,'#46dbbd']])svg+='<polyline stroke="'+c+'" stroke-width="3" fill="none" points="'+a.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';
+ $('plot').innerHTML=svg
+}
+function slide(){const j=+$('share').value;$('pct').textContent=10*j+'%';$('levels').innerHTML=Object.entries(steps).map(([k,a])=>{let v=a.map(r=>r[j]);return '<span>'+(k==='rural3'?'Rural':'Urban')+' transformer　<b>'+(v.reduce((m,n)=>m+n)/3).toFixed(1)+'%</b>　<small>range '+Math.min(...v).toFixed(1)+'–'+Math.max(...v).toFixed(1)+'%</small></span>'}).join('')}
+$('grid').onchange=choices;$('policy').onchange=draw;$('share').oninput=slide;choices();slide()
+</script></html>

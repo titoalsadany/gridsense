@@ -1,0 +1,9 @@
+# Primary contrast: main transformer, one fitting month, +60 min, raw q98.
+hidden = 64
+batch = 128
+epochs = 12
+updates = 24
+lr = 0.002
+patience = 4
+val_samples = 256
+seeds = [0, 1, 2]

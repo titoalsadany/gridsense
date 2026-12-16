@@ -1,0 +1,17 @@
+# benchmarks leaderboard: every default dataset, both test windows, all targets, intervals, horizons and models.
+# python -m gridsense forecast run configs/forecast/benchmarks.toml
+study = "benchmarks_leaderboard"
+datasets = ["urban6-ev00-s0", "urban6_2024-ev00-s0", "urban6_2034-ev00-s0",
+            "rural3-ev00-s0", "rural3_2024-ev00-s0", "rural3_2034-ev00-s0"]
+windows = ["winter", "summer"]
+targets = ["v_upper", "v_lower", "line_loading", "trafo_loading"]
+intervals_min = [15, 60]
+horizons_min = [15, 60, 1440]          # at 60-min sampling only 60 and 1440 exist
+levels = [0.98, 0.95]                  # plus "matched": validation success equal to pwcf's
+models = ["persistence", "seasonal_week", "pwcf", "slot_extreme_28d", "slot_extreme_28d_daytype", "gbm_quantile",
+          "gbm_conformal", "pwcf_conformal", "slot_extreme_28d_conformal", "slot_extreme_28d_daytype_conformal"]
+max_train_rows = 200000                # pooled training rows per fit, subsampled with `seed` (30-minute budget)
+seed = 0
+# trained on the first id, scored on the second without refitting: SimBench scenario today -> 2024 -> 2034
+generalisation = [["urban6-ev00-s0", "urban6_2024-ev00-s0"], ["urban6_2024-ev00-s0", "urban6_2034-ev00-s0"],
+                  ["rural3-ev00-s0", "rural3_2024-ev00-s0"], ["rural3_2024-ev00-s0", "rural3_2034-ev00-s0"]]

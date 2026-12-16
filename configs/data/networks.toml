@@ -1,0 +1,36 @@
+# networks dataset recipe: the axes (networks x ev_shares x seeds) and shared assumptions.
+networks = ["urban6", "urban6_2024", "urban6_2034", "rural3", "rural3_2024", "rural3_2034"]
+# ev_share is an extra EV sensitivity (base grid only): an external fleet on top of a 2024/2034 grid would
+# double-count EVs (SimBench's own HLS/APLS chargers), so those combinations are skipped with a note.
+ev_shares = [0.0, 0.25, 0.5, 1.0]   # ev_share 0 is built once (first seed only): no EV, nothing random
+seeds = [0, 1, 2]
+
+# The default build set: every network without an external EV fleet (the scenario's own chargers only).
+default = { ev_shares = [0.0], seeds = [0] }
+
+[ev]                         # assumptions (v0.1 city_winter_ev [ev], charger 11 kW), not measured facts
+charger_kw = 11.0
+arrival_mean_h = 18.0
+arrival_std_h = 1.5
+departure_mean_h = 7.0
+departure_std_h = 0.75
+daily_km_median = 35.0
+daily_km_sigma = 0.5
+kwh_per_km = 0.18
+battery_kwh = 60.0
+plug_in_probability = 0.8
+
+[measure]                    # assumptions for the measured view, spec section 7b; not measured facts
+noise_rel_pq = 0.005         # 0.5 % noise on P and Q (spec 7b)
+noise_rel_v = 0.001          # 0.1 % noise on voltage (spec 7b)
+energy_resolution_wh = 1.0   # 1 Wh/varh per quarter-hour, i.e. 4 W/var (spec 7b)
+voltage_resolution_v = 0.1   # 0.1 V steps (spec 7b)
+nominal_phase_voltage_v = 230.0  # phase voltage the 0.1 V resolution refers to (spec 7b)
+missing_point_rate = 0.005   # 0.5 % of points missing (spec 7b)
+burst_start_rate = 0.0005    # outage bursts start at 0.05 % of steps (spec 7b)
+burst_mean_steps = 8         # geometric burst length, mean 8 steps (spec 7b)
+
+[split]                      # days of 2016 (366 days), inclusive bounds; same split as the v0.1 configs (train_until_day 273, validate_until_day 304)
+train_days = [0, 272]
+validation_days = [273, 303]
+test_days = [304, 365]

@@ -1,0 +1,23 @@
+[
+  {
+    "seed": 0,
+    "n": 25424,
+    "calibration": 5756,
+    "constant": 0.7612687793904246,
+    "temperature": 0.7403623734767041
+  },
+  {
+    "seed": 1,
+    "n": 25424,
+    "calibration": 5756,
+    "constant": 0.822177824578154,
+    "temperature": 0.8076082047572479
+  },
+  {
+    "seed": 2,
+    "n": 25424,
+    "calibration": 5756,
+    "constant": 0.744396951890099,
+    "temperature": 0.7282695621102424
+  }
+]

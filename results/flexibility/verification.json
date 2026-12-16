@@ -1,0 +1,9 @@
+{
+  "verified_forecasts": 194664,
+  "unique_annual_runs": 77,
+  "checked_snapshots": 296,
+  "max_error_kwh": 8.673617379884035e-15,
+  "max_diff_vm_pu": 1.1842913094639584e-08,
+  "max_diff_line_loading_pct": 7.1395979173161095e-06,
+  "max_diff_trafo_loading_pct": 6.47713621759749e-06
+}

@@ -1,0 +1,113 @@
+{
+  "household": [
+    {
+      "pattern": "all",
+      "events": 6106,
+      "delta": 0.10940058958401572,
+      "min_remove_one": 0.1075287257760247,
+      "max_remove_one": 0.11078717201166181
+    },
+    {
+      "pattern": "step",
+      "events": 763,
+      "delta": 0.5858453473132372,
+      "min_remove_one": 0.5775623268698061,
+      "max_remove_one": 0.5928473177441541
+    },
+    {
+      "pattern": "drift",
+      "events": 763,
+      "delta": 0.2961992136304063,
+      "min_remove_one": 0.29001367989056087,
+      "max_remove_one": 0.30381471389645776
+    },
+    {
+      "pattern": "spike",
+      "events": 763,
+      "delta": -0.007863695937090432,
+      "min_remove_one": -0.008298755186721992,
+      "max_remove_one": -0.006738544474393531
+    },
+    {
+      "pattern": "clock_shift",
+      "events": 763,
+      "delta": 0.001310615989515072,
+      "min_remove_one": 0.0,
+      "max_remove_one": 0.0027624309392265192
+    }
+  ],
+  "duration": [
+    {
+      "pattern": "step",
+      "hours": 2,
+      "n": 197,
+      "recall": 0.6091370558375635
+    },
+    {
+      "pattern": "step",
+      "hours": 4,
+      "n": 197,
+      "recall": 0.6802030456852792
+    },
+    {
+      "pattern": "step",
+      "hours": 6,
+      "n": 178,
+      "recall": 0.6292134831460674
+    },
+    {
+      "pattern": "step",
+      "hours": 8,
+      "n": 191,
+      "recall": 0.680628272251309
+    },
+    {
+      "pattern": "drift",
+      "hours": 2,
+      "n": 200,
+      "recall": 0.02
+    },
+    {
+      "pattern": "drift",
+      "hours": 4,
+      "n": 186,
+      "recall": 0.34408602150537637
+    },
+    {
+      "pattern": "drift",
+      "hours": 6,
+      "n": 201,
+      "recall": 0.3880597014925373
+    },
+    {
+      "pattern": "drift",
+      "hours": 8,
+      "n": 176,
+      "recall": 0.5227272727272727
+    },
+    {
+      "pattern": "clock_shift",
+      "hours": 2,
+      "n": 202,
+      "recall": 0.0049504950495049506
+    },
+    {
+      "pattern": "clock_shift",
+      "hours": 4,
+      "n": 176,
+      "recall": 0.011363636363636364
+    },
+    {
+      "pattern": "clock_shift",
+      "hours": 6,
+      "n": 203,
+      "recall": 0.0049261083743842365
+    },
+    {
+      "pattern": "clock_shift",
+      "hours": 8,
+      "n": 182,
+      "recall": 0.0
+    }
+  ]
+}

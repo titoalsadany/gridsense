@@ -1,0 +1,12 @@
+# Smoke run of the district chain: transformer only, 15 min, main split. Not a result; delete its folder after.
+study = "district_wpuq_smoke"
+source = "wpuq"
+windows = ["main"]
+targets = ["transformer"]
+intervals_min = [15]
+horizons_min = [15]
+levels = [0.98, 0.95]
+models = ["persistence", "seasonal_week", "pwcf", "slot_extreme_28d", "gbm_point", "gbm_quantile", "gbm_conformal",
+          "pwcf_conformal", "gbm_quantile_perfect_weather", "gbm_conformal_perfect_weather"]
+seed = 0
+max_train_rows = 200000

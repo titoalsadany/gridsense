@@ -1,0 +1,34 @@
+# GridSense study: extra EV sensitivity on the base city grid (1-LV-urban6--0-sw; SimBench base has no chargers and no heat pumps), external EV fleet, full year 2016.
+name = "city_winter_ev"
+network = "urban6"
+seed = 42
+
+[limits]                     # study settings, not an operator's planning rules
+min_voltage_pu = 0.95        # operating alarm level; GRIDFORM's planning band is 0.90
+max_trafo_loading_pct = 100
+max_line_loading_pct = 100
+
+[risk]
+alarm_trafo_loading_pct = 80 # operator alarm level for warnings (headroom before the 100 % limit); a study setting
+
+[ev]                         # assumptions, all saved with the results
+ev_share = 0.8              # external sensitivity fleet: share of households that get an EV (base grid only; refused on 2024/2034 grids)
+charger_kw = 11.0
+arrival_mean_h = 18.0
+arrival_std_h = 1.5
+departure_mean_h = 7.0       # next morning
+departure_std_h = 0.75
+daily_km_median = 35.0
+daily_km_sigma = 0.5
+kwh_per_km = 0.18
+battery_kwh = 60.0
+plug_in_probability = 0.8
+
+[forecast]
+horizons_steps = [1, 4]      # 15 min and 1 hour ahead
+train_until_day = 273        # Jan 1 - Sep 30 train
+validate_until_day = 304     # October validation (kept aside), Nov - Dec test
+
+[anomaly]
+rate = 0.03                  # share of test meter-days with one injected fault
+contamination = 0.03
