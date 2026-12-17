@@ -48,9 +48,9 @@ To see the charging results without installing anything, open [the offline scena
 
 ![Simulated transformer loading by scenario](results/flexibility/scenarios.png)
 
-## Part 2 (in progress): coverage
+## Part 2: coverage recalibration
 
-Can recalibration from completed observations reach the 98% coverage target? I am testing that on fresh FeederBW feeders 041-120 under a saved protocol. There are no results yet.
+The independent validation left coverage below the 98% target. Part 2 kept the 90-day hybrid unchanged and only recalibrated its offset online from residuals already observed, with adaptive conformal inference (ACI) tuned on feeders 001-040 and a decision rule frozen before 80 fresh FeederBW feeders (041-120) were read. On those feeders ACI reached 98.056% mean coverage (95% substation-bootstrap interval 98.028-98.085%) against 97.53% for the fixed offset, with 1.26% lower loss, and lifted the worst feeder-season from 86.57% to 97.31%. Passing the rule means the target was met here, not that true coverage is proven. See [the coverage study report](results/coverage_study/README.md) for the design, the three protocol freezes and the limits.
 
 ## Run locally
 
