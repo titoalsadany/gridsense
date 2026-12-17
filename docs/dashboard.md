@@ -1,6 +1,6 @@
 # GridSense dashboard
 
-Double-click GridSense.cmd in the repository root. Keep its window open while you use the dashboard. Open http://127.0.0.1:8731/ in a desktop browser for the side-by-side layout. On narrow screens the warning appears below the chart.
+Double-click tools\GridSense.cmd. Keep its window open while you use the dashboard. Open http://127.0.0.1:8731/ in a desktop browser for the side-by-side layout. On narrow screens the warning appears below the chart.
 
 ## A two-minute walkthrough
 
@@ -15,7 +15,7 @@ The measured transformer covers more than the selected homes. Its verified ratin
 
 ## Run locally
 
-From the repository in PowerShell, run `.venv\Scripts\python.exe -m gridsense.dashboard --open` with the project installed in editable mode, or use GridSense.cmd. An alternate port can be passed with --port. The server binds to 127.0.0.1 only. Use one instance for reviews on a trusted laptop. Stop a foreground instance with Ctrl+C.
+From the repository in PowerShell, run `.venv\Scripts\python.exe -m gridsense.dashboard --open` with the project installed in editable mode, or use tools\GridSense.cmd. An alternate port can be passed with --port. The server binds to 127.0.0.1 only. Use one instance for reviews on a trusted laptop. Stop a foreground instance with Ctrl+C.
 
 Requires the original results for the calibration, transfer, monitoring and flexibility studies, the external WPuQ parquet, transfer forecast archive, detection days.json, six SimBench datasets and flexibility model outputs under GRIDSENSE_DATA (default ~/gridsense-data). No downloads are made. The demo fonts and licensing text are in src/gridsense/web.
 

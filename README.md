@@ -1,22 +1,24 @@
 # GridSense
 
-Mohamed Khaled · Electrical Engineering and Information Technology
+[![tests](https://github.com/titoalsadany/gridsense/actions/workflows/tests.yml/badge.svg)](https://github.com/titoalsadany/gridsense/actions/workflows/tests.yml)
 
-How much local history do I need to forecast high demand on a low-voltage feeder? Can flexible charging reduce the evening peak in a simulated grid?
+Mohamed Khaled, Electrical Engineering and Information Technology. Forecasting, meter monitoring and EV-charging studies for low-voltage grids, built on open German data.
 
-I compared forecasts on 20 German feeders, then tested the fixed methods on 19 additional [FeederBW](https://zenodo.org/records/19550073) feeders across four seasons. With 90 days of local history, the hybrid had 4.73% lower average loss than the tree in the independent study. Coverage remained below the 98% target on average and fell to 84.78% in the worst period. I report those failures alongside the improvement.
-
-Read the [two-page research summary](docs/research/research_summary.pdf) and [full research report](docs/research/final_research_report.pdf). The report explains how the earlier model experiments connect to the independent feeder study.
-
-[Open the Power BI guide](powerbi/README.md) · [Independent study and limits](results/independent_validation/README.md) · [German transformer validation](results/validation/README.md)
+**Question.** With 90 days of local history, does a hybrid of a statistical forecast and a tree give a better upper forecast of feeder demand than the tree alone, on feeders I had not used to choose the method?
 
 ![Independent seasonal comparison and coverage failures](results/independent_validation/seasonal_validation.png)
 
-The Power BI project works with the included score snapshot. For the full dashboard, follow the local setup below and select Research. The Monitor tab uses earlier replay models. The feeder comparison is retrospective.
+- **4.73%** lower average loss than the direct tree, on 19 additional [FeederBW](https://zenodo.org/records/19550073) feeders across four seasons.
+- **97.01%** mean coverage against a 98% target.
+- **84.78%** coverage in the worst period.
 
-GridSense pairs **measured district demand** with **simulated distribution networks**. It compares forecasting methods, flags meter problems and checks EV charging schedules against balanced AC power flow.
+The improvement is real on average, but coverage still misses its target, and that is the open problem. Read the [two-page summary](docs/research/research_summary.pdf) or the [full report](docs/research/final_research_report.pdf). The [independent study](results/independent_validation/README.md) holds the tables.
 
-## Reading the results
+## Part 1 history
+
+The earlier work, in the order I did it, is written up in [docs/research/HISTORY.md](docs/research/HISTORY.md).
+
+## Earlier studies
 
 I started with a practical question about shifting EV charging. When I compared simulated loads with metered demand, the forecasting method that worked best depended on the site. That led me to test how much history a new meter needs.
 
@@ -30,17 +32,7 @@ I started with a practical question about shifting EV charging. When I compared 
 | [German field measurements](results/validation/README.md) | Active and apparent power at two locations |
 | [Feeder comparison](results/feeders/README.md) | Why feeder 016 changes the interpretation |
 
-In the independent study I average eligible windows within each feeder, then give feeders equal weight. A lower score means a better upper forecast. Coverage measures how often the reading stays under that forecast. Neither measure establishes whether a cable or transformer exceeded its rating.
-
-## Try it without private data
-
-Download the repository and open [the offline scenario explorer](results/flexibility/explore.html) in a browser. Choose rural or urban, compare the base grid with the future scenarios, and inspect the charging schedules. The file contains study results and simulated excerpts. No Python installation or connection to a utility is required.
-
-
-
-![Simulated transformer loading by scenario](results/flexibility/scenarios.png)
-
-## Findings
+In the independent study I average eligible windows within each feeder, then give feeders equal weight. A lower score means a better upper forecast. Coverage measures how often the reading stays under that forecast. Neither measure shows that a cable or transformer exceeded its rating.
 
 | Question | Result | Interpretation |
 |---|---|---|
@@ -48,13 +40,21 @@ Download the repository and open [the offline scenario explorer](results/flexibi
 | Can charging reduce the simulated peak? | Rural 2034 fell from 251.8 to 228.7 kW. | Two schedules achieved a 9.2% reduction. The upper forecast shifted 43.1% less energy than a fixed evening delay. |
 | Did the trained model beat a simple baseline? | The last reading had the lowest mean absolute error in all six standard cases. | Compare point accuracy separately from the value of an upper estimate for scheduling. |
 | Can simulation help with little measured history? | Fine-tuning reduced 98th-percentile forecast loss by 30.3% against training from scratch with one fitting month. | A statistical benchmark scored better. The effect with full history was uncertain. |
-| How well did meter monitoring work? | The detector flagged 3,695 of 6,106 injected events. | The 60.5% detection rate describes controlled tests. Real events require independent labels. |
+| How well did meter monitoring work? | The detector flagged 3,695 of 6,106 injected events. | The 60.5% detection rate describes controlled tests. Real events need independent labels. |
 
-The network scenarios share a 2016 simulation calendar. The 2024 and 2034 labels describe device and network assumptions. The WPuQ evaluation is retrospective. A statistical peak alone cannot establish electrical overload.
+The network scenarios share a 2016 simulation calendar. The 2024 and 2034 labels describe device and network assumptions. The WPuQ evaluation is retrospective.
+
+To see the charging results without installing anything, open [the offline scenario explorer](results/flexibility/explore.html) in a browser. It contains study results and simulated excerpts only. The [Power BI guide](powerbi/README.md) covers the dashboard snapshot, and the [German transformer validation](results/validation/README.md) covers the field data.
+
+![Simulated transformer loading by scenario](results/flexibility/scenarios.png)
+
+## Part 2 (in progress): coverage
+
+Can recalibration from completed observations reach the 98% coverage target? I am testing that on fresh FeederBW feeders 041-120 under a saved protocol. There are no results yet.
 
 ## Run locally
 
-Use Python 3.12 and a fresh virtual environment. From the repository root in PowerShell, run
+Use Python 3.12 and a fresh virtual environment. From the repository root in PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -64,27 +64,26 @@ $p = ".venv/Scripts/python.exe"
 & $p -m gridsense data list
 ```
 
-The deep extra installs PyTorch. The Windows research environment used the versions in [requirements-lock.txt](requirements-lock.txt), including a hardware-specific CUDA build. Use a compatible PyTorch build for your machine. The package installation above is the portable starting point. Optional GRIDFORM tests skip without that separate source.
+The deep extra installs PyTorch. My Windows environment used the versions in [requirements-lock.txt](requirements-lock.txt), including a CUDA build, so pick a PyTorch build that fits your machine. Optional GRIDFORM tests skip without that separate source. For the full dashboard, follow [the dashboard guide](docs/dashboard.md) and select Research.
 
 ## Reproduce the research
 
-Keep data in a local directory outside the repository and OneDrive. The default is `~/gridsense-data`. Set `GRIDSENSE_DATA` to change it. The public source package omits meter files, checkpoints and private reviews. Reproduction requires the source datasets and training time.
+Keep data in a local directory outside the repository and OneDrive. The default is `~/gridsense-data`; set `GRIDSENSE_DATA` to change it. The public package leaves out meter files, checkpoints and private reviews, so reproduction needs the source datasets and training time.
 
-1. Run `python -m gridsense data build --default` in the activated environment for the six SimBench grids.
+1. Run `python -m gridsense data build --default` for the six SimBench grids.
 2. Obtain the [WPuQ v2.0 data](https://doi.org/10.5281/zenodo.5642902). Under `raw/wpuq` in the data root, place datapackage.json and the three pairs of YYYY_data_15min.hdf5 and YYYY_weather.hdf5 for 2018 through 2020. Keep raw inputs read-only. Run `python -m gridsense wpuq build`.
-3. Follow [forecast training](docs/calibration-transfer.md), [monitoring](docs/detection.md) and [future grid simulation](docs/flexibility.md) in order. These commands regenerate results. Use a separate working copy to preserve a reference run.
-4. Launch [the full local dashboard](docs/dashboard.md) after those stages. The offline explorer above works immediately.
+3. Follow [forecast training](docs/calibration-transfer.md), [monitoring](docs/detection.md) and [future grid simulation](docs/flexibility.md) in order. Use a separate working copy to keep a reference run.
 
 ## Code map
 
 - `src/gridsense/wpuq.py` and `datasets.py` build and validate time series.
-- `src/gridsense/suite/` contains forecasting, calibration and scoring.
+- `src/gridsense/suite/` holds forecasting, calibration and scoring.
 - `monitoring.py` and `detection.py` detect anomalies and manage review decisions.
 - `future_grid.py`, `powerflow.py` and `flexibility.py` evaluate grid conditions and scheduling.
-- `scripts/verify_*.py` independently check stored results. [Study reports](results/flexibility/README.md) include model comparisons and stress cases.
+- `scripts/verify_*.py` check stored results independently.
 
 ## Sources and scope
 
-Schlemminger et al., Scientific Data 9, 56 (2022), [WPuQ v2.0](https://doi.org/10.5281/zenodo.5642902), CC BY 4.0. GridSense aligns measurements, selects cohorts and produces aggregate statistics. [SimBench](https://simbench.de/en/) supplies simulated grids and profiles. [pandapower](https://www.pandapower.org/) provides reference power-flow calculations. The bundled fonts retain their [licenses](src/gridsense/web/font-licenses.txt).
+Feeder data: Treutlein et al., FeederBW, Scientific Data 13, 1283 (2026), [doi:10.1038/s41597-026-08152-9](https://doi.org/10.1038/s41597-026-08152-9), data v1.1 [doi:10.5281/zenodo.19550073](https://doi.org/10.5281/zenodo.19550073). Household and heat-pump data: Schlemminger et al., Scientific Data 9, 56 (2022), [WPuQ v2.0](https://doi.org/10.5281/zenodo.5642902), CC BY 4.0. [SimBench](https://simbench.de/en/) supplies simulated grids and profiles, and [pandapower](https://www.pandapower.org/) the reference power flow. PWCF is from R. Balouchi, U. Häger and W. H. Wellßow. The bundled fonts keep their [licenses](src/gridsense/web/font-licenses.txt).
 
-This research prototype issues no commands to physical equipment. No software license has been selected for the project code.
+The code is MIT-licensed ([LICENSE](LICENSE)); cite it with [CITATION.cff](CITATION.cff). This research prototype issues no commands to physical equipment.
