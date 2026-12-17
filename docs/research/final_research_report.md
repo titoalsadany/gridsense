@@ -164,9 +164,9 @@ GridSense demonstrates data preparation, chronological evaluation, machine learn
 
 ## References and evidence
 
-[1] Treutlein, M., Bothe, P., Schmidt, M., et al. Real-world energy data of 200 feeders from low-voltage grids with metadata in Germany over two years. Scientific Data 13, 1283 (2026). https://doi.org/10.1038/s41597-026-08152-9. The cited dataset record is https://zenodo.org/records/19550073.
+[1] Treutlein, M., Bothe, P., Schmidt, M., et al. Real-world energy data of 200 feeders from low-voltage grids with metadata in Germany over two years. Scientific Data 13, 1283 (2026). https://doi.org/10.1038/s41597-026-08152-9. Data v1.1: https://doi.org/10.5281/zenodo.19550073.
 
-[2] Balouchi, R., Häger, U., and Wellßow, W. H. Pseudo-Worst-Case Forecast with Neural Networks in Low Voltage Grids. IEEE Belgrade PowerTech (2023). https://doi.org/10.1109/PowerTech55446.2023.10202768.
+[2] R. Balouchi, U. Häger and W. H. Wellßow. Pseudo-Worst-Case Forecast with Neural Networks in Low Voltage Grids. IEEE Belgrade PowerTech (2023). https://doi.org/10.1109/PowerTech55446.2023.10202768.
 
 [3] Balouchi Anaraki, R. Enhancing situational awareness in low-voltage grids through digital process twins and data-driven methods. Dissertation, TU Dortmund, 2025. PWCF implementation reference, section 4.2.1. https://eldorado.tu-dortmund.de/items/e795375a-4378-4a8e-90d4-e9a854746a55.
 

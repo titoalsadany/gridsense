@@ -55,8 +55,8 @@ My next forecasting question is whether calibration using recently completed obs
 
 ## Sources and evidence
 
-[1] Treutlein et al. FeederBW, Scientific Data 13, 1283 (2026). https://doi.org/10.1038/s41597-026-08152-9. The GridSense data record is https://zenodo.org/records/19550073.
+[1] Treutlein, M., et al. FeederBW. Scientific Data 13, 1283 (2026). https://doi.org/10.1038/s41597-026-08152-9. Data v1.1: https://doi.org/10.5281/zenodo.19550073.
 
-[2] Balouchi, Hager and Wellssow. Pseudo-Worst-Case Forecast with Neural Networks in Low Voltage Grids (2023). https://doi.org/10.1109/PowerTech55446.2023.10202768.
+[2] R. Balouchi, U. Häger and W. H. Wellßow. Pseudo-Worst-Case Forecast with Neural Networks in Low Voltage Grids (2023). https://doi.org/10.1109/PowerTech55446.2023.10202768.
 
 [3] My code, study design, scores and limitations are available at https://github.com/titoalsadany/gridsense/tree/main/results/independent_validation.
