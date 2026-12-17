@@ -1,4 +1,4 @@
-"""WPuQ as a source for the forecasting harness (spec docs/specs/2026-12-14-district-wpuq-forecasting.md, approach A).
+"""WPuQ as a source for the forecasting harness (written plan, approach A).
 
 Targets on the full 15-min UTC grid (step 0 = 00:00 UTC on 1 Jan of the first WPuQ year), the homes kept by the
 meters coverage rule, the split as step slices, and the GBM design. Missing values are never filled.

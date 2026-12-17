@@ -1,5 +1,5 @@
 deployment = true
-# district: forecasting on measured WPuQ data (spec docs/specs/2026-12-14-district-wpuq-forecasting.md).
+# district: forecasting on measured WPuQ data (written plan).
 # python -m gridsense forecast run configs/forecast/calibration.toml
 study = "calibration"
 source = "wpuq"

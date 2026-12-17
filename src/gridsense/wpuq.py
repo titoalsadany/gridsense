@@ -1,7 +1,7 @@
 """WPuQ loader: the measured 15-min household, heat-pump, transformer and PV data of Schlemminger et al. (2022),
 Scientific Data 9:56, Zenodo 10.5281/zenodo.5642902 (CC BY 4.0), read from the PyTables HDF5 files with h5py.
 
-Spec: docs/specs/2026-12-14-meters-wpuq-loader.md. Missing values stay NaN (never filled); a table whose `index`
+Missing values stay NaN (never filled); a table whose `index`
 is duplicated, out of order or not on the 900 s step is an error.
 """
 from __future__ import annotations

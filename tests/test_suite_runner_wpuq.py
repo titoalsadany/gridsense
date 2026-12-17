@@ -1,4 +1,4 @@
-"""The forecast runner on a WPuQ-shaped source (spec docs/specs/2026-12-14-district-wpuq-forecasting.md, approach A).
+"""The forecast runner on a WPuQ-shaped source (written plan, approach A).
 
 A tiny synthetic WPuQ build (90 days from 1 Jan 2018, two covered homes, one home whose heat pump is half metered)
 is run end to end through `runner.run` with an injected loader and a split file in tmp_path; nothing reads the

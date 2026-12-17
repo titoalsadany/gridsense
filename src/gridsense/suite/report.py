@@ -193,7 +193,7 @@ def _calibration(path: Path, m: dict) -> None:
     plt.close(fig)
 
 
-# ---- WPuQ (spec docs/specs/2026-12-14-district-wpuq-forecasting.md, Scores and Outputs) ----
+# ---- WPuQ (written plan, Scores and Outputs) ----
 PEAK_TARGET = "transformer"
 HOME_EVENTS_NOTE = "peak events are scored on the transformer only"
 PEAK_COLUMNS = ("window", "horizon min", "model", "level", "limit kW", "events", "early", "late", "missed",

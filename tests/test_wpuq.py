@@ -1,4 +1,4 @@
-"""WPuQ loader (spec docs/specs/2026-12-14-meters-wpuq-loader.md): synthetic HDF5 files written with h5py."""
+"""WPuQ loader (written plan): synthetic HDF5 files written with h5py."""
 import json
 import os
 import warnings

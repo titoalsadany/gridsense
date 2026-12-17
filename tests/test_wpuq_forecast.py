@@ -1,4 +1,4 @@
-"""WPuQ source for the forecasting harness (spec docs/specs/2026-12-14-district-wpuq-forecasting.md)."""
+"""WPuQ source for the forecasting harness (written plan)."""
 import os
 import warnings
 from pathlib import Path

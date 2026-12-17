@@ -1,6 +1,6 @@
 """Part 2 coverage study: online recalibration of Part 1's 0.98 upper bound.
 
-Spec: docs/specs/2026-12-17-coverage-study.md (§12 amendment binding). This module holds the four calibration
+Follows the written plan (§12 amendment binding). This module holds the four calibration
 methods (pure functions on arrays), the scores, the cluster bootstrap and decision rule, and three commands:
 `develop` reads feeders 001-040 only (bw40.zip) and tunes N and gamma; `freeze` writes protocol.json; `confirm`
 refuses unless every frozen hash, package version and data md5 matches the protocol, then runs feeders 041-120 once.
@@ -399,7 +399,7 @@ def freeze(out=OUT, code_root=ROOT, choice=OUT / 'development_choice.json', down
     files = json.loads(Path(downloads).read_text())['files']
     protocol = dict(
         study='Part 2 coverage study: online recalibration of the 90-day hybrid 0.98 upper bound',
-        spec='docs/specs/2026-12-17-coverage-study.md (§12 amendment binding)',
+        spec='the written plan (§12 amendment binding)',
         frozen_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
         code_sha256={rel: sha(Path(code_root) / rel) for rel in FROZEN},
         development_choice_sha256=sha(choice),

@@ -1,4 +1,4 @@
-"""Finding 2 (spec docs/specs/2026-12-14-district-wpuq-forecasting.md): home_total vs home_household, paired over homes.
+"""Finding 2 (written plan): home_total vs home_household, paired over homes.
 
 Reads only the per-home scores the runner keeps on each bound row (`per_series`: series, part, n_steps, pinball,
 persistence_pinball, skill, margin, train_mean, relative_margin). Skill = 1 - pinball(model) / pinball(persistence) on

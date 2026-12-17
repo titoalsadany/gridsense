@@ -1,5 +1,4 @@
-"""WPuQ audit: the pure functions behind `scripts/wpuq_audit.py` and docs/data_card_wpuq.md (spec
-docs/specs/2026-12-14-meters-wpuq-loader.md, items 3-6).
+"""WPuQ audit: the pure functions behind `scripts/wpuq_audit.py` and docs/data_card_wpuq.md (written plan, items 3-6).
 
 Every function works on a regular 15-min grid (missing steps are NaN rows, as the loader stores them).
 Conventions: a gap is a maximal run of NaN steps; a flat run is a maximal run of identical non-NaN consecutive

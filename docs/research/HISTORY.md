@@ -85,7 +85,7 @@ validation success, its test success is at least PWCF's and its margin smaller.
 useful.
 
 **Limits.** Simulated 15-min data, while her reported results are on measured 10-min data
-(`docs/specs/2026-12-11-phase2a-forecasting-harness.md`†); above one step PWCF is applied beyond its definition.
+(study plan, kept in the private archive); above one step PWCF is applied beyond its definition.
 
 ## Phase 2: WPuQ measured district audit (14 Dec)
 
@@ -240,10 +240,10 @@ forecast is judged first by its success rate: does the measurement stay under th
 some periods is the first thing her group would ask about.
 
 **Question.** Can recalibration from completed observations bring the 90-day hybrid to the 98 % target coverage
-without a material loss increase (`docs/specs/2026-12-17-part2-coverage-design.md`†)?
+without a material loss increase (study plan, kept in the private archive)?
 
 **Data.** FeederBW feeders 041-120 were downloaded on 17 Dec 2026 and md5-checked; they stay unopened until the
-protocol is saved and hashed. Feeders 001-040 are the development set (`docs/specs/2026-12-17-part2-coverage-design.md`†).
+protocol is saved and hashed. Feeders 001-040 are the development set (study plan, kept in the private archive).
 
 **Plan.** Same fitted hybrid, same four windows and
 eligibility rules; only the calibration changes. Candidates: the current fixed 7-day offset (control), a fixed
@@ -251,13 +251,13 @@ eligibility rules; only the calibration changes. Candidates: the current fixed 7
 time-of-day offset. Only residuals already observed at the forecast origin may update a method. Scores: mean and
 worst coverage, share of periods below 97 %, scaled loss and the PWCF success rate, with the same paired feeder
 bootstrap. The decision rule is saved before the run, and a failure is reported as one
-(`docs/specs/2026-12-17-part2-coverage-design.md`†).
+(study plan, kept in the private archive).
 
 **What changed before the run.** On 2026-12-17, after the development run on feeders 001-040 and before any
 confirmation file was read, an amendment (§12) narrowed the plan. The fixed 28-day offset was not run. For an upper
 bound the PWCF success rate is the same quantity as coverage, so it is not reported separately. One primary
 challenger was chosen, aci(γ = 0.002, N = 1344) against the fixed 7-day offset, and the bootstrap resamples the 62
-substations instead of feeders, because feeders share substations (`docs/specs/2026-12-17-coverage-study.md`).
+substations instead of feeders, because feeders share substations (study plan, kept in the private archive).
 
 **Results (2026-12-17).** The single confirmation run on feeders 041-120, commit 7f75160, supports ACI under the saved
 rule. Mean coverage was 98.056 % with a 95 % substation-bootstrap interval of [98.028 %, 98.085 %], against 97.53 %

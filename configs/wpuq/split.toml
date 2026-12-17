@@ -1,4 +1,4 @@
-# WPuQ time splits (spec docs/specs/2026-12-14-meters-wpuq-loader.md, call (a), approved 2026-12-14).
+# WPuQ time splits (written plan, call (a), approved 2026-12-14).
 # Dates are inclusive, UTC: a part runs from 00:00 of its first date to 23:45 of its last date.
 # Loaded and validated by gridsense.wpuq.split(name).
 

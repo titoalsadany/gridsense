@@ -93,7 +93,7 @@ def event_scores(truth, predicted, threshold, horizon) -> dict:
 
 def warning_split(actual, warn, horizon_steps: int, step_min: int, n_scored: int | None = None,
                   scored=None) -> dict:
-    """Early / late / missed events and false-alarm runs (docs/specs/2026-12-11-warning-lead-time.md).
+    """Early / late / missed events and false-alarm runs (the written plan).
 
     `actual` and `warn` are boolean and aligned to the target time s; the flag at s was issued at s - horizon_steps.
     An event [a, b) is early when its earliest flagged step s* was issued before onset (i* = s* - h < a), late when

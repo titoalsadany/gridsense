@@ -1,4 +1,4 @@
-"""WPuQ audit (spec docs/specs/2026-12-14-meters-wpuq-loader.md items 3-6): synthetic series with known gaps, flat
+"""WPuQ audit (written plan items 3-6): synthetic series with known gaps, flat
 runs and residuals give exact numbers; the split config is validated."""
 import warnings
 
