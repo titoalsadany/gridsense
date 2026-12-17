@@ -1,4 +1,5 @@
-import hashlib
+import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -42,9 +43,19 @@ def test_share_out_of_range():
 
 
 def test_make_fleet_unchanged():
-    # sha256 over home, arrival, departure, energy_kwh bytes, computed before make_nested_fleet was added
-    f = make_fleet(HOMES, 7, CFG, 42)
-    h = hashlib.sha256()
-    for a in (f.home, f.arrival, f.departure, f.energy_kwh):
-        h.update(np.ascontiguousarray(a).tobytes())
-    assert h.hexdigest() == "9563ad38d514e849f98ea713feb0a59ccd97b5f096bd4c0d0b4e465465189473"
+    # Preserve the verified legacy sessions. Raw floating-point hashes vary by platform.
+    reference = json.loads((Path(__file__).parent / "fixtures/legacy_fleet.json").read_text())
+    fleet = make_fleet(HOMES, 7, CFG, 42)
+    for name in ("home", "arrival", "departure"):
+        np.testing.assert_array_equal(getattr(fleet, name), reference[name])
+    np.testing.assert_allclose(fleet.energy_kwh, reference["energy_kwh"], rtol=1e-12, atol=1e-12)
+    assert fleet.p_kw == CFG["charger_kw"]
+    # Negative gates ensure the regression still rejects changed sessions.
+    changed = fleet.arrival.copy()
+    changed[0, 0] += 1
+    with pytest.raises(AssertionError):
+        np.testing.assert_array_equal(changed, reference["arrival"])
+    changed = fleet.energy_kwh.copy()
+    changed[0, 0] += 1e-6
+    with pytest.raises(AssertionError):
+        np.testing.assert_allclose(changed, reference["energy_kwh"], rtol=1e-12, atol=1e-12)
