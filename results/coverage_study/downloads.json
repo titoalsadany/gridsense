@@ -1,0 +1,11 @@
+{
+  "source": "FeederBW v1.1, Zenodo record 19550073, DOI 10.5281/zenodo.19550073, CC BY 4.0",
+  "downloaded": "2026-12-17",
+  "location": "%USERPROFILE%/gridsense-data/phase9/feederbw_041-120/",
+  "role": "confirmation set (feeders 041-120); not opened before protocol.json is committed",
+  "files": [
+    {"name": "feeder_measurement_data_041-080.zip", "bytes": 1694329072, "md5": "c9d616dc746943a5f72e4175911170c2", "matches_zenodo": true},
+    {"name": "feeder_measurement_data_081-120.zip", "bytes": 1685824608, "md5": "6979a158742641310cbe1c480b59f1d2", "matches_zenodo": true},
+    {"name": "feeder_metadata.csv", "bytes": 177870, "md5": "d93ced868ce0c9600ec8bce6b0df196c", "matches_zenodo": true}
+  ]
+}

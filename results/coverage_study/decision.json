@@ -1,0 +1,184 @@
+{
+  "feeders": 80,
+  "clusters": 62,
+  "coverage": 0.9805587936308875,
+  "coverage_low": 0.9802810307184596,
+  "coverage_high": 0.9808522316801647,
+  "loss": 2.0885232311986828,
+  "loss_fixed7": 2.1152383494004123,
+  "margin": -0.13247703567175018,
+  "margin_low": -0.1570083292748071,
+  "margin_high": -0.11138222645004875,
+  "loss_change_pct": -1.2629838244613056,
+  "a": true,
+  "b": true,
+  "c": true,
+  "verdict": "supported",
+  "substations": 62,
+  "rule": "Primary comparison: aci(gamma*, N*) vs fixed7, hybrid, 90 days. aci is supported iff (a) feeder-weighted mean coverage >= 0.98, (b) the lower end of its 95 % cluster-bootstrap interval (substations resampled, feeders and seasons kept together, 5,000 draws, seed 42) >= 0.975, and (c) the upper end of the 95 % interval of L_aci - 1.05 * L_fixed7 (paired, per draw; L = feeder-weighted scaled loss) <= 0. Passing means the observed target and the agreed tolerance were met, not that true coverage is proven >= 0.98. rolling, mondrian and every tree row are secondary and descriptive. Sensitivity (descriptive): (i) feeder resampling; (ii) excluding confirmation feeders whose substation also holds a development feeder.",
+  "sensitivity": {
+    "feeder_resampling": {
+      "feeders": 80,
+      "clusters": 80,
+      "coverage": 0.9805587936308875,
+      "coverage_low": 0.9802635410748017,
+      "coverage_high": 0.9808602826219296,
+      "loss": 2.0885232311986828,
+      "loss_fixed7": 2.1152383494004123,
+      "margin": -0.13247703567175018,
+      "margin_low": -0.158141861088327,
+      "margin_high": -0.10995439878207548,
+      "loss_change_pct": -1.2629838244613056,
+      "a": true,
+      "b": true,
+      "c": true,
+      "verdict": "supported"
+    },
+    "excluding_shared": {
+      "feeders": 65,
+      "clusters": 51,
+      "coverage": 0.980471326330743,
+      "coverage_low": 0.9801657710538922,
+      "coverage_high": 0.9807854195790822,
+      "loss": 2.0573341697027083,
+      "loss_fixed7": 2.075981397960507,
+      "margin": -0.12244629815582408,
+      "margin_low": -0.1435664833321678,
+      "margin_high": -0.10360108166330009,
+      "loss_change_pct": -0.8982367701424465,
+      "a": true,
+      "b": true,
+      "c": true,
+      "verdict": "supported",
+      "excluded": [
+        47,
+        49,
+        50,
+        58,
+        62,
+        65,
+        69,
+        83,
+        88,
+        97,
+        98,
+        100,
+        103,
+        105,
+        117
+      ]
+    }
+  },
+  "N": 1344,
+  "gamma": 0.002,
+  "protocol_sha256": "bc335bf0cd89cf76ba87ebf85f457a4b19e78a25c42e40c74e75430413f7bd24",
+  "eligible_periods": 299,
+  "excluded": [
+    {
+      "site": 43,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 43,
+      "start": "2024-10-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 44,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets"
+    },
+    {
+      "site": 44,
+      "start": "2024-10-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 59,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets"
+    },
+    {
+      "site": 59,
+      "start": "2025-01-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 61,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 63,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 63,
+      "start": "2024-10-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 70,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets"
+    },
+    {
+      "site": 70,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets"
+    },
+    {
+      "site": 70,
+      "start": "2024-10-01",
+      "reason": "insufficient fitting or calibration at 90 days"
+    },
+    {
+      "site": 71,
+      "start": "2024-10-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 72,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 82,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 89,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 90,
+      "start": "2024-07-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 90,
+      "start": "2024-10-01",
+      "reason": "insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 91,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 108,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets; insufficient fitting or calibration at 90 days; insufficient fitting or calibration at 365 days"
+    },
+    {
+      "site": 118,
+      "start": "2024-04-01",
+      "reason": "fewer than 1000 matched targets"
+    }
+  ],
+  "runtime_s": 433.4
+}
