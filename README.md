@@ -12,11 +12,11 @@ Mohamed Khaled, Electrical Engineering and Information Technology. Forecasting, 
 - **97.01%** mean coverage against a 98% target.
 - **84.78%** coverage in the worst period.
 
-The improvement is real on average, but coverage still misses its target, and that is the open problem. Read the [two-page summary](docs/research/research_summary.pdf) or the [full report](docs/research/final_research_report.pdf). The [independent study](results/independent_validation/README.md) holds the tables.
+The improvement is real on average, but coverage missed its target. [Part 2](#part-2-coverage-recalibration) took that up: on 80 fresh feeders, online recalibration brought mean coverage to 98.06% without higher loss. Read the [two-page summary](docs/research/research_summary.pdf) or the [full report](docs/research/final_research_report.pdf). The [independent study](results/independent_validation/README.md) holds the tables.
 
-## Part 1 history
+## Research history
 
-The earlier work, in the order I did it, is written up in [docs/research/HISTORY.md](docs/research/HISTORY.md).
+The work, in the order I did it (Part 1, then Part 2), is written up in [docs/research/HISTORY.md](docs/research/HISTORY.md).
 
 ## Earlier studies
 
