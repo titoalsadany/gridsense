@@ -1,0 +1,157 @@
+{
+  "inputs": [
+    {
+      "site": 22,
+      "file": "feeder_022.parquet",
+      "sha256": "9871ee715dff195306d8d1265b95d0fa6f659d7a82a9f21df7f14deb216ea5b0"
+    },
+    {
+      "site": 23,
+      "file": "feeder_023.parquet",
+      "sha256": "21f2aa13436f53228bcc087b1f0759e38c4343a9ddb3038914894b826cc9bcae"
+    },
+    {
+      "site": 24,
+      "file": "feeder_024.parquet",
+      "sha256": "c62dad989522b8514131d2da534e14ff8da4b9b85e96eb209e259799110e6b64"
+    },
+    {
+      "site": 25,
+      "file": "feeder_025.parquet",
+      "sha256": "ec6ed1afe790cbcf00e5ec54ca9602445ef1d89bd01ff786829d9b13a8924c1c"
+    },
+    {
+      "site": 26,
+      "file": "feeder_026.parquet",
+      "sha256": "d584c26817e1c40f0e6aba5c1d4c5feed8ea57411ea9a5562cd11378a9899c03"
+    },
+    {
+      "site": 27,
+      "file": "feeder_027.parquet",
+      "sha256": "5140913647d022f6526b4283f9c8979e44dda5d75dab95773373511394663241"
+    },
+    {
+      "site": 28,
+      "file": "feeder_028.parquet",
+      "sha256": "072dd2b98c40cbb30e186a73c0bec7a33e8c980f04a445baef8dc3ff4620da71"
+    },
+    {
+      "site": 29,
+      "file": "feeder_029.parquet",
+      "sha256": "552deed01d416419ababffe13974ecff76e571e6b288c18f9938889c064267a6"
+    },
+    {
+      "site": 30,
+      "file": "feeder_030.parquet",
+      "sha256": "fb56029ef01a64e27af2b1e3f47a68bf583758d1e08e0b67496e4519870abe1d"
+    },
+    {
+      "site": 31,
+      "file": "feeder_031.parquet",
+      "sha256": "196bb206465a6a0ffe59731c837dacc5deb5c2501a51f528ce3713b2e1895158"
+    },
+    {
+      "site": 32,
+      "file": "feeder_032.parquet",
+      "sha256": "33e5cb5760da348a7ebc73e7489d606142659a2ccd2e1098ba6b522f3800b14b"
+    },
+    {
+      "site": 33,
+      "file": "feeder_033.parquet",
+      "sha256": "3eac430618fb5883b0f2875abb89d9a06b4af39292b286e2ae45bdfa611b5eec"
+    },
+    {
+      "site": 34,
+      "file": "feeder_034.parquet",
+      "sha256": "a80293778d78455be5237b8b87b2ed1746d5bba203b6e79d2412952f34daad67"
+    },
+    {
+      "site": 35,
+      "file": "feeder_035.parquet",
+      "sha256": "6d09c2a476f65479219b0632d18862001c697ce5318417f04bf9b36b070ff76d"
+    },
+    {
+      "site": 36,
+      "file": "feeder_036.parquet",
+      "sha256": "77aa6cf3e4042898802f338e6b19af6bf5830899befcd998faae2fe6e5d7d6be"
+    },
+    {
+      "site": 37,
+      "file": "feeder_037.parquet",
+      "sha256": "3a8bb3668e41915f4a64330f27bdb085d63c10e96a73cc2232e23bdc6139950a"
+    },
+    {
+      "site": 38,
+      "file": "feeder_038.parquet",
+      "sha256": "c0325ebe638e808e487514047354e5937579ae1eb1eafcb21d41592d6fd53878"
+    },
+    {
+      "site": 39,
+      "file": "feeder_039.parquet",
+      "sha256": "959913831fada6fb62a076d3cd5d88eb8a55b41df931065482b17bdace34b3ea"
+    },
+    {
+      "site": 40,
+      "file": "feeder_040.parquet",
+      "sha256": "ccd53ed9f1859dfe13a073b608bcd58d24f8d37cc40b60c7ce5f4cb3d58b37b6"
+    }
+  ],
+  "archive_sha256": "86dc8139d04db6f7b0150b78f767413d14966a34b07a3af3be208069f9972ec4",
+  "code": {
+    "docs/independent-validation.md": "d3d1f6dfe73fc235d16ddb78fa01a78e063009b1f737dbfb7da492b32e1d198f",
+    "src/gridsense/independent_validation.py": "9638b103a4c7ae92b422fce5dae6d5186627c00f578a33568cff7011d7094e46",
+    "src/gridsense/hybrid.py": "ae9d014b591c6b38bd1971d2e67cad324a13f0fc68119967670f07da6c8a1109",
+    "src/gridsense/feeders.py": "8416d6e171c3a3ed7fc323bd5441dd75a5acabf409941f7cb7ccda02ada5f309",
+    "src/gridsense/suite/pwcf.py": "6d855ca60e5879fe7cc21c0432a906dc5a9b229f3203077dd069a4ef29512e90",
+    "scripts/verify_independent_validation.py": "fa122af082628e0f87a818502d8c97a97f9fda165cf4e123ac442109476773cd",
+    "tests/test_independent_validation.py": "8045296f887bda60366cbc9894009bf73ba599b36405cf0ce1dbabb41f4157df"
+  },
+  "eligibility_sha256": "97c4c9e0f4bd736b328049792e5e143ab2ff6381c59f9c56a63a2dd6f071327c",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "pyarrow": "26.0.1",
+    "torch": "2.15.0+cu132",
+    "threadpoolctl": "3.8.0"
+  },
+  "dates": [
+    "2024-04-01",
+    "2024-07-01",
+    "2024-10-01",
+    "2025-01-01"
+  ],
+  "budgets": [
+    90,
+    365
+  ],
+  "models": [
+    "tree",
+    "hybrid",
+    "PWCF"
+  ],
+  "sites": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "verification_amendment": "publication_provenance.json",
+  "code_hash_format": "UTF-8 text with LF newlines for code, documents and the derived eligibility table; raw meter and archive hashes use unchanged bytes"
+}

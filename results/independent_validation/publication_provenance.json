@@ -1,0 +1,6 @@
+{
+  "original_protocol_sha256": "474a213c30dcd2a91b2f9f4781bef4d0abaf5191913ed21919bed35b7509ea75",
+  "original_study_code_sha256": "e1539e409068cc89673a2b98dda546daf284c897b2f59d24d39fa1c5807a85db",
+  "note": "The original pre-run files remain local. Public import paths and the protocol excerpt were adapted for the distribution. The manifest maps the packaged files. No forecasts, fitting settings or scores changed.",
+  "line_endings": "Public code and document checks normalize CRLF to LF so Git checkout settings do not cause false drift failures. Raw data hashes remain byte-exact. The original pre-run hashes remain local."
+}

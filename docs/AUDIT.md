@@ -36,3 +36,7 @@ The main WPuQ test period had already informed exploratory work. A separate dist
 The standard SimBench cases had zero breaches of the study limits (transformer and line above 100%, bus voltage outside 0.90 to 1.10 pu). A separate artificial doubled rural case reached 123.7% transformer loading. Treat it as a stress test. The balanced model and sampled solver comparisons do not represent every distribution feeder.
 
 For a field trial, first confirm equipment ratings, network topology and actual charging windows. Run in observation mode with a frozen baseline and record missed deadlines, false alerts and peak reductions before considering any control.
+
+## Independent feeder validation
+
+The fixed procedure was evaluated on 19 reserved feeders across four seasonal windows. Eight of 76 periods failed the saved data requirements, leaving 68 periods and 90,518 matched targets. The hybrid improved average loss at 90 days, with a paired feeder interval below zero. Coverage averaged 97.01% and fell to 84.78% in the worst period. The dashboard and Power BI include that limitation. Original per-target checks and the study report are in results/independent_validation. No model was retrained for this presentation update.

@@ -4,7 +4,7 @@ import base64, json, hashlib, csv
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-src = root / "results/feeders/scores.csv"
+src = root / "results/independent_validation/scores.csv"
 out = root / "powerbi"
 report = "FeederBW.Report/"
 model = "FeederBW.SemanticModel/"
@@ -61,8 +61,8 @@ types = [
     "double",
     "double",
 ]
-raw = src.read_bytes()
-assert len(list(csv.DictReader(raw.decode().splitlines()))) == 600
+raw = src.read_text(encoding='utf8').encode('utf8')
+assert len(list(csv.DictReader(raw.decode().splitlines()))) == 408
 encoded = base64.b64encode(raw).decode()
 chunks = ", ".join(
     '"' + encoded[i : i + 12000] + '"' for i in range(0, len(encoded), 12000)
@@ -86,7 +86,7 @@ query = [
         for f, t in zip(fields, types)
     )
     + '}, "en-US"),',
-    '    Labels = Table.TransformColumns(Typed, {{"Feeder", each Text.PadStart(_,3,"0"), type text}, {"Window", each if _ = "2024-07-01" then "July 2024" else "January 2025", type text}, {"Method", each if _ = "hybrid" then "PWCF + tree" else if _ = "tree" then "Tree" else _, type text}})',
+    '    Labels = Table.TransformColumns(Typed, {{"Feeder", each Text.PadStart(_,3,"0"), type text}, {"Window", each if _ = "2024-04-01" then "April 2024" else if _ = "2024-07-01" then "July 2024" else if _ = "2024-10-01" then "October 2024" else "January 2025", type text}, {"Method", each if _ = "hybrid" then "PWCF + tree" else if _ = "tree" then "Tree" else _, type text}})',
     "in",
     "    Labels",
 ]
@@ -101,15 +101,18 @@ columns = [
     for f, t in zip(fields, types)
 ]
 metrics = {
-    "Comparable loss": ('IF(HASONEVALUE(Scores[Days]), [Scaled loss], CALCULATE([Scaled loss], KEEPFILTERS(Scores[Days] >= 45)))','0.0000'),
+    "Study coverage warning": ('"Target missed"', ""),
+    "Worst coverage": ("MIN(Scores[Covered])", "0.00%"),
+    "Periods below 97%": ("COUNTROWS(FILTER(Scores, Scores[Covered] < 0.97))", "0"),
+    "Comparable loss": ('IF(HASONEVALUE(Scores[Days]), [Scaled loss], CALCULATE([Scaled loss], Scores[Days] = 90))','0.0000'),
     "Test intervals": ('IF(HASONEVALUE(Scores[Days]) && HASONEVALUE(Scores[Method]), SUM(Scores[Intervals]))','#,0'),
     "Mean absolute kW": ('AVERAGE(Scores[Scale])','0.00'),
     "Loss in kW": ('AVERAGE(Scores[Loss])','0.0000'),
     "Scaled loss": (
-        "AVERAGEX(Scores, DIVIDE(100 * Scores[Loss], Scores[Scale]))",
+        "AVERAGEX(VALUES(Scores[Feeder]), CALCULATE(AVERAGEX(Scores, DIVIDE(100 * Scores[Loss], Scores[Scale]))))",
         "0.0000",
     ),
-    "Coverage": ("AVERAGE(Scores[Covered])", "0.00%"),
+    "Coverage": ("AVERAGEX(VALUES(Scores[Feeder]), CALCULATE(AVERAGE(Scores[Covered])))", "0.00%"),
     "Feeders": ("DISTINCTCOUNT(Scores[Feeder])", "0"),
     "Target": ("0.98", "0%"),
     "Gap to target": ("[Coverage] - [Target]", "0.00%;-0.00%;0.00%"),
@@ -161,6 +164,8 @@ def key(s):
     return hashlib.sha1(s.encode()).hexdigest()[:20]
 
 
+generated = set()
+
 pages = [
     "01   History and forecast quality",
     "02   Feeder comparison",
@@ -189,6 +194,7 @@ def lit(v):
 
 def visual(title, typ, pos, **roles):
     name = key(page + title)
+    generated.add(out / base / folder / "visuals" / name / "visual.json")
     state = {
         role: dict(
             projections=[dict(field=field(k), queryRef="Scores." + k) for k in keys]
@@ -244,20 +250,21 @@ for n, page in enumerate(ids):
         "page",
         "2.0.0",
     )
-    visual("Test window", "slicer", (20, 16, 260, 134), Values=["Window"])
-    visual("Method", "slicer", (296, 16, 264, 134), Values=["Method"])
+    visual("Study-wide limit / 90-day hybrid coverage 97.01%; worst 84.78%; target 98%", "card", (20, 0, 1240, 85), Values=["Study coverage warning"])
+    visual("Test window", "slicer", (20, 100, 260, 130), Values=["Window"])
+    visual("Method", "slicer", (296, 100, 264, 130), Values=["Method"])
     visual(
         "Feeder ID" if n != 1 else "Days of history",
         "slicer",
-        (576, 16, 384, 134),
+        (576, 100, 384, 130),
         Values=["Feeder" if n != 1 else "Days"],
     )
-    visual("German LV feeders", "card", (976, 16, 284, 134), Values=["Feeders"])
+    visual("German LV feeders", "card", (976, 100, 284, 130), Values=["Feeders"])
     if n == 0:
         visual(
             "Scaled loss by days of history   /   Lower is better",
             "lineChart",
-            (20, 170, 700, 530),
+            (20, 245, 700, 455),
             Category=["Days"],
             Series=["Method"],
             Y=["Scaled loss"],
@@ -265,16 +272,16 @@ for n, page in enumerate(ids):
         visual(
             "Upper forecast coverage   /   Target 98%",
             "lineChart",
-            (740, 170, 520, 530),
+            (740, 245, 520, 455),
             Category=["Days"],
             Series=["Method"],
             Y=["Coverage"],
         )
     elif n == 1:
         visual(
-            "Scaled loss   /   Shared histories from 45 days or one selected duration",
+            "Scaled loss / 90 days unless one duration selected",
             "clusteredBarChart",
-            (20, 170, 720, 530),
+            (20, 245, 720, 455),
             Category=["Feeder"],
             Series=["Method"],
             Y=["Comparable loss"],
@@ -282,14 +289,14 @@ for n, page in enumerate(ids):
         visual(
             "Coverage by method and feeder",
             "tableEx",
-            (760, 170, 500, 530),
-            Values=["Feeder", "Method", "Days", "Coverage", "Gap to target"],
+            (760, 245, 500, 455),
+            Values=["Feeder", "Method", "Days", "Coverage", "Gap to target", "Worst coverage"],
         )
     else:
         visual(
             "FeederBW   /   14-day evaluation windows   /   Coverage target 98%",
             "tableEx",
-            (20, 170, 1240, 530),
+            (20, 245, 1240, 455),
             Values=[
                 "Feeder",
                 "Window",
@@ -303,3 +310,8 @@ for n, page in enumerate(ids):
                 "Loss in kW",
             ],
         )
+
+# Remove obsolete generated definitions so renamed visuals cannot overlap.
+for old in (out / base / "pages").glob("*/visuals/*/visual.json"):
+    if old not in generated:
+        old.unlink()

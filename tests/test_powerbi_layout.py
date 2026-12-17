@@ -20,5 +20,5 @@ def test_report_layout():
             visual = item["visual"]
             if visual["visualType"] == "clusteredBarChart":
                 bars.append(visual["query"]["queryState"]["Y"]["projections"][0]["queryRef"])
-    assert sorted(counts) == [5, 6, 6]
+    assert sorted(counts) == [6, 7, 7]
     assert bars == ["Scores.Comparable loss"]

@@ -4,11 +4,11 @@ Mohamed Khaled · Electrical Engineering and Information Technology
 
 How much local history do I need to forecast high demand on a low-voltage feeder? Can flexible charging reduce the evening peak in a simulated grid?
 
-I tested forecasts on 20 German feeders from [FeederBW](https://zenodo.org/records/19550073). With 90 days of local history the hybrid scored 1.6884, close to the full-year tree at 1.6746. One feeder changed the conclusion when I compared both methods at 90 days. I kept it in the analysis and made it easy to inspect.
+I compared forecasts on 20 German feeders, then tested the fixed methods on 19 additional [FeederBW](https://zenodo.org/records/19550073) feeders across four seasons. With 90 days of local history, the hybrid had 4.73% lower average loss than the tree in the independent study. Coverage remained below the 98% target on average and fell to 84.78% in the worst period. I report those failures alongside the improvement.
 
-[Open the Power BI guide](powerbi/README.md) · [Study design and limits](results/feeders/README.md) · [German transformer validation](results/validation/README.md)
+[Open the Power BI guide](powerbi/README.md) · [Independent study and limits](results/independent_validation/README.md) · [German transformer validation](results/validation/README.md)
 
-![FeederBW forecast quality by history length](results/feeders/history.png)
+![Independent seasonal comparison and coverage failures](results/independent_validation/seasonal_validation.png)
 
 The Power BI project works with the included score snapshot. For the full dashboard, follow the local setup below and select Research. The Monitor tab uses earlier replay models. The feeder comparison is retrospective.
 
@@ -28,7 +28,7 @@ I started with a practical question about shifting EV charging. When I compared 
 | [German field measurements](results/validation/README.md) | Active and apparent power at two locations |
 | [Feeder comparison](results/feeders/README.md) | Why feeder 016 changes the interpretation |
 
-I use the mean of the individual feeder-window scores. A lower score means a better upper forecast. Coverage measures how often the reading stays under that forecast. Neither measure establishes whether a cable or transformer exceeded its rating.
+In the independent study I average eligible windows within each feeder, then give feeders equal weight. A lower score means a better upper forecast. Coverage measures how often the reading stays under that forecast. Neither measure establishes whether a cable or transformer exceeded its rating.
 
 ## Try it without private data
 
@@ -42,6 +42,7 @@ Download the repository and open [the offline scenario explorer](results/flexibi
 
 | Question | Result | Interpretation |
 |---|---|---|
+| Does the hybrid help on additional feeders? | 4.73% lower mean loss than the tree at 90 days. | The primary paired interval supports an average improvement on these feeders. Coverage averaged 97.01%, with a worst period of 84.78%. |
 | Can charging reduce the simulated peak? | Rural 2034 fell from 251.8 to 228.7 kW. | Two schedules achieved a 9.2% reduction. The upper forecast shifted 43.1% less energy than a fixed evening delay. |
 | Did the trained model beat a simple baseline? | The last reading had the lowest mean absolute error in all six standard cases. | Compare point accuracy separately from the value of an upper estimate for scheduling. |
 | Can simulation help with little measured history? | Fine-tuning reduced 98th-percentile forecast loss by 30.3% against training from scratch with one fitting month. | A statistical benchmark scored better. The effect with full history was uncertain. |

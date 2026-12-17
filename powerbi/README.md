@@ -1,32 +1,35 @@
-# GridSense | Reading the FeederBW report
+# Reading the independent FeederBW report
 
-I wanted to know how long a newly monitored feeder needs to accumulate measurements before I can estimate unusually high demand. I tested 20 German feeders on the same July and January dates. I counted calibration time and the readings used to construct historical features against each budget.
+I tested the fixed forecasting procedure on 19 additional German feeders across four seasonal windows. I retained 68 of 76 feeder-season periods under the saved data requirements. Sixteen feeders contributed all four seasons. The report uses the verified score snapshot, with no raw measurements included.
 
 ## Open the project
 
-Keep the PBIP file and both folders together. Open FeederBW.pbip with Microsoft Power BI Desktop. Choose Home → Refresh on first open to populate the model. The report imports a snapshot of 600 score rows through Power Query. Refresh reads this embedded snapshot. It needs no raw files, account or network connection.
+Keep FeederBW.pbip and both adjacent folders together. Open the PBIP file in Microsoft Power BI Desktop and choose Home → Refresh on first open. Power Query reads 408 embedded score rows. Refresh requires no account, raw data or network connection. It does not retrain the models. The earlier exploratory scores remain in results/feeders and in the dashboard study selector.
 
-1. On History and forecast quality, compare the curves at 90 days. The tree scores 1.8170 and the hybrid 1.6884. Lower loss is better. Check coverage alongside it. An overly high bound can cover almost everything while providing little information.
-2. On Feeder comparison, select a single history length such as 90 days. The bar chart averages across selected rows. With multiple durations selected, the chart restricts comparisons to the shared budgets of 45 days or more. Selecting one shorter duration shows only the tree. The table retains individual durations.
-3. On Evaluation records, choose feeder 016 and July 2024. The table also shows test counts, mean absolute power and unscaled loss. At 90 days the tree covered 87.84% and the hybrid covered 96.87%. The target was 98%. This case strongly influenced the overall result.
+## Read the three pages
 
-## How I calculated the figures
+1. History and forecast quality compares 90 and 365 days. At 90 days the tree has scaled loss 2.3429 and the hybrid 2.2322. Lower loss is better. The hybrid averages 97.01% coverage against a 98% target. The study-wide warning at the top stays visible when filters change.
+2. Feeder comparison uses 90 days for the bar chart unless one history duration is selected. Choose 90 or 365 days explicitly to align the bar chart with the coverage table. The table retains both budgets until filtered and includes the worst feeder-window coverage. Averages across feeders can hide weak periods.
+3. Evaluation records shows individual feeder-window results. Select January 2025, feeder 035 and PWCF + tree. The 90-day hybrid has 84.78% coverage and scaled loss 3.0753, compared with tree coverage 95.22% and loss 2.1113 in that same period. Scroll the window slicer if a season is not visible. The table contains both history budgets, with test counts, mean absolute power and unscaled loss.
 
-Each row identifies one feeder, 14-day test window, history budget and method. The same test times repeat across methods. Adding the interval column across rows would count the same observations many times. There were 53,590 distinct feeder intervals. Each forecast has a 45-minute lead after the last quarter-hour reading completes.
+## What changed in the evidence
 
-I divide each row's 98th percentile pinball loss by its mean absolute test power and multiply by 100. I average these scores equally across selected feeder windows. The score is dimensionless. Coverage is the average fraction of measurements at or below the predicted upper bound. Gap to target subtracts 98% from coverage.
+The 90-day hybrid has 4.73% lower average loss than the 90-day tree. Its paired difference is -0.1107 with a 95% feeder bootstrap interval of [-0.1789, -0.0403]. It wins on 15 of 19 feeders after averaging their eligible seasons. The primary comparison supports lower average loss under the saved rule. Coverage remains inadequate in several periods, with 21 of 68 below 97%. The 97% threshold is descriptive and has no equipment safety meaning. The full-year tree has lower average loss than the 90-day hybrid. The secondary comparison does not establish equivalence or a minimum history requirement.
 
-The 90-day hybrid scored 0.83% worse on average than the 365-day tree. This comparison does not establish equivalence. Excluding feeder 016 reverses the hybrid advantage over the 90-day tree. I retained it in the main analysis. These two weeks in each season support further testing across more dates. I cannot infer equipment overload from an upper active-power forecast.
+## Calculation and filters
 
-## Source and maintenance
+Each score row represents a feeder, a 14-day window, a history budget and a method. Scaled loss is 100 times pinball loss divided by mean absolute target power. First average selected windows within each feeder, then give selected feeders equal weight. Coverage uses the same feeder weighting. This matters because some feeders have fewer eligible seasons. Worst coverage is the minimum across selected records. Filtering can change both the values and the set of feeders contributing.
 
-The source is [FeederBW, Netze BW measurements](https://zenodo.org/records/19550073). I used feeders 002–021. I kept feeder 001 out because I had already used it for initial validation. The project includes derived scores only.
+There are 90,518 distinct matched target intervals in the study, repeated across six method/history combinations. Do not sum interval counts across methods or history budgets. The Test intervals measure only displays a sum when one method and one history are selected. Table totals that average unscaled kW values are descriptive and are not the scaled loss calculation.
 
-In the GridSense repository see results/feeders/README.md for the experimental protocol and results/feeders/scores.csv for individual records. The dashboard reads that CSV when Research opens. Power BI uses the copy embedded by scripts/build_powerbi.py.
+The warning at the top is a fixed study-wide result for the 90-day hybrid. It does not describe the current filter selection. All comparisons use signed active power and cannot establish transformer or cable overload. A one-hour interval-start difference means 45 minutes after the latest input interval ends. These are retrospective forecasts from one operator across four short seasonal windows.
 
-To update the snapshot, close Power BI, preserve any custom visual edits separately, and run these commands from the GridSense root in the project environment. The generator rewrites the report definitions and model. Reopen the project and refresh.
+## Source and verification
 
-    python scripts/verify_feeders.py
-    python scripts/build_powerbi.py
+The source is [FeederBW from Netze BW](https://zenodo.org/records/19550073). The independent study uses feeders 022–040. IDs 001–021 had informed earlier development. The public package includes derived scores and summaries, not source meter readings or individual forecast files.
 
-I checked all 15 combinations of method and history in Desktop's local DAX engine against the Python summary. Both loss and coverage agreed within 1e-9. The report definitions passed the Microsoft JSON schema checks. I reviewed all three pages in Desktop after refreshing the data.
+Read [the study report](../results/independent_validation/README.md), [eligibility and exclusions](../results/independent_validation/eligibility.csv), and [the paired comparisons](../results/independent_validation/paired.csv). The [earlier study](../results/feeders/README.md) remains available as exploratory evidence.
+
+The embedded score CSV was checked against scores.csv after normalizing line endings. In Desktop, all six loss, coverage, worst-coverage and below-97% measures matched the Python summaries within 1e-9. The default 90-day comparison and the feeder 035 January filter also matched. All three pages were visually inspected after refresh. Automated checks reject overlapping visuals and missing warnings.
+
+To rebuild the snapshot, close Power BI, preserve custom edits separately and run `python scripts/build_powerbi.py` from the repository root. The generator rewrites the model and generated visuals. Reopen and refresh. Rebuilding the report does not run the study. Recomputing the research requires the external data and study environment described in the study report.

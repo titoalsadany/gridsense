@@ -1,0 +1,342 @@
+[
+  {
+    "file": "022_2024-04-01.parquet",
+    "sha256": "68205331cbdd5988f0930fdc3b29c1913610af2c1ad406fdb2560498a744047a",
+    "rows": 8040
+  },
+  {
+    "file": "022_2024-07-01.parquet",
+    "sha256": "eadeeee64284fee8d7a15c444ae763ccca0aa6a85e8a8b4755de0ab3f2a027a5",
+    "rows": 8040
+  },
+  {
+    "file": "022_2024-10-01.parquet",
+    "sha256": "91729bbfb6860e8b11b524dbe59d957d4488c7939276846cc526471df09dfd36",
+    "rows": 8040
+  },
+  {
+    "file": "022_2025-01-01.parquet",
+    "sha256": "4c25735abdb6223279d53425f8dbe5cb66ed595315cd9e7104cc087e1600b522",
+    "rows": 8040
+  },
+  {
+    "file": "023_2024-04-01.parquet",
+    "sha256": "89d750dec29bb498b68d281c4d167ecd7481dbddf54be1e21591bdc7a32e359b",
+    "rows": 8040
+  },
+  {
+    "file": "023_2024-07-01.parquet",
+    "sha256": "dabf114cd1511a202dc036e60c39baf3085a2f6742c6d3a64d0da5ec2b52c237",
+    "rows": 8040
+  },
+  {
+    "file": "023_2024-10-01.parquet",
+    "sha256": "d01ac0b5e2fabedbcb3882078c87b4e97a7febd3fb7249a307a00a38a508b93d",
+    "rows": 8040
+  },
+  {
+    "file": "023_2025-01-01.parquet",
+    "sha256": "980f3948a054519ec238ac014970d3ed16c80d359b95dcb9d8bb1d731bbae3b1",
+    "rows": 8040
+  },
+  {
+    "file": "024_2024-04-01.parquet",
+    "sha256": "98c723f4457bfe2c7efc924ffc91f930f3d624c2ae4886b74f0ec32181afc72d",
+    "rows": 7314
+  },
+  {
+    "file": "024_2025-01-01.parquet",
+    "sha256": "fe9e21ad5cd32d3aabde049cb1605b50d78f274a5846cb1d8b2cdc68f84b8442",
+    "rows": 8040
+  },
+  {
+    "file": "025_2024-04-01.parquet",
+    "sha256": "e06edaee18d98f6ab2303a5830f81511886cd59a9a0a9c203080da822323aed5",
+    "rows": 7680
+  },
+  {
+    "file": "025_2024-07-01.parquet",
+    "sha256": "71ac865f0d88d89885d77fbba34caf4bd492a16e7d3299d6d29374c6e22da3de",
+    "rows": 7572
+  },
+  {
+    "file": "025_2024-10-01.parquet",
+    "sha256": "566967900d49aec1801ffe3909272209d18c53b88d3c0cf77c6f5ef9a2067b41",
+    "rows": 7872
+  },
+  {
+    "file": "025_2025-01-01.parquet",
+    "sha256": "7da0834fa5c3105e67aaab22817b25614db93a5330366cf61f530e1e0b32a2f6",
+    "rows": 8040
+  },
+  {
+    "file": "026_2024-04-01.parquet",
+    "sha256": "fb75f99428a48f990eb459d19d3ef579c91899f25b195464c6f2b5591c254a4d",
+    "rows": 8040
+  },
+  {
+    "file": "026_2024-07-01.parquet",
+    "sha256": "373fda42269c2ba4b696cb8d12cde3dabac6c44fc55ae8ab7386c151826b4671",
+    "rows": 8040
+  },
+  {
+    "file": "026_2024-10-01.parquet",
+    "sha256": "f1973348c36a601afa48fd336d93594629c1227941ee19a488129872195fe9f5",
+    "rows": 8040
+  },
+  {
+    "file": "026_2025-01-01.parquet",
+    "sha256": "2320c33b32b793583fad8ef7e1210bd8389445542592ea8e1daa1a5812ee29e3",
+    "rows": 8040
+  },
+  {
+    "file": "027_2024-04-01.parquet",
+    "sha256": "5e3518f6edaa16ece27cced1913a2c232852f65785245c955e54b6c31e7611bd",
+    "rows": 7728
+  },
+  {
+    "file": "027_2024-07-01.parquet",
+    "sha256": "fa0dd463c8f87f3b323d70020e7cb5d464193efa5d7351a0dc4da2a19017dee9",
+    "rows": 8040
+  },
+  {
+    "file": "027_2024-10-01.parquet",
+    "sha256": "35a58f7de4afb8cd25985efc1759cfe746f739a2150881a49d2e801a8c22a128",
+    "rows": 8040
+  },
+  {
+    "file": "027_2025-01-01.parquet",
+    "sha256": "28ec8fe132e4690e89cd8c9cc498ffab0cbc43c9662c9b512ee16b68618b0d8c",
+    "rows": 8040
+  },
+  {
+    "file": "028_2024-04-01.parquet",
+    "sha256": "b8b48f0f41ae3f75b2b8f4508ab5af09cd205673694c1a85d0768eb4f6600070",
+    "rows": 8040
+  },
+  {
+    "file": "028_2024-07-01.parquet",
+    "sha256": "4a1b20903ea79aa1a5fb9d5341a8df1d644918674b8875fbbb526a2f6dfe61cc",
+    "rows": 8040
+  },
+  {
+    "file": "028_2024-10-01.parquet",
+    "sha256": "ecb2c017c0a8b2ac8027af7aea34ecec4b208f5ddc65316b88e1193820fe85ff",
+    "rows": 8040
+  },
+  {
+    "file": "028_2025-01-01.parquet",
+    "sha256": "da79dcc977ef8e32e87ab878d7630ac5550a9e2d4eea86ddda82277a74c3c782",
+    "rows": 8040
+  },
+  {
+    "file": "029_2024-04-01.parquet",
+    "sha256": "ea06d0339496a66323f7646d7773573bedf7af915e81742f27cecc8c1759d71c",
+    "rows": 8040
+  },
+  {
+    "file": "029_2024-07-01.parquet",
+    "sha256": "c458ae37aeb8b2cedc3c9ea05281128f9f0b2cb33018c4111606d6942ed2a049",
+    "rows": 7962
+  },
+  {
+    "file": "029_2024-10-01.parquet",
+    "sha256": "8a47aeccbb3f9918bd68bfe6f35c403116553f69b6a3f8b40bd77ad282a8addd",
+    "rows": 8040
+  },
+  {
+    "file": "029_2025-01-01.parquet",
+    "sha256": "8982bb063ed1aca8d962da8f05abf1dc3a4cc40f47d92c178e4897645f40f8c8",
+    "rows": 8040
+  },
+  {
+    "file": "030_2024-04-01.parquet",
+    "sha256": "035479d52d4974c97266859640f8c36a681034d16a23c178989472d2d7f3a284",
+    "rows": 8040
+  },
+  {
+    "file": "030_2024-07-01.parquet",
+    "sha256": "6bf683c08fd58d920fd937534739beeaa22798388d54d3272935929184a3c484",
+    "rows": 8040
+  },
+  {
+    "file": "030_2024-10-01.parquet",
+    "sha256": "31686c5ddf1318632cb3d682f1ac683a10adbf17e121e503a33b245e0d68d9f9",
+    "rows": 8040
+  },
+  {
+    "file": "030_2025-01-01.parquet",
+    "sha256": "0ff803d95fd43bcc2b9e4cb999edaca26d0be8ee37ee2d70ef28fb27206ca5f5",
+    "rows": 8040
+  },
+  {
+    "file": "031_2024-04-01.parquet",
+    "sha256": "df2621f6301d0135227f19a46dac8ec98dc846b5a5c1ce6ead3485cd6833f686",
+    "rows": 8040
+  },
+  {
+    "file": "031_2024-07-01.parquet",
+    "sha256": "3cf364aeefbd123bd0174110d0a1c2ba9a89fd6345a3dad71978c947097f402d",
+    "rows": 8040
+  },
+  {
+    "file": "031_2024-10-01.parquet",
+    "sha256": "2b6491f6fe3f91cb2d154eec68a06336ad802edc7ade8be6405dcb1ef8ea21b4",
+    "rows": 8040
+  },
+  {
+    "file": "031_2025-01-01.parquet",
+    "sha256": "b1a46f639a041ca9e7ef1d0e6a6c62884dbd96233ffc2a57260180d12debe2e5",
+    "rows": 8040
+  },
+  {
+    "file": "032_2024-04-01.parquet",
+    "sha256": "f698826c5a9add9e98facc5ccf51abd4d6fb9ecb0d3a66577256eef4a9c07ac2",
+    "rows": 8040
+  },
+  {
+    "file": "032_2024-07-01.parquet",
+    "sha256": "ff56eceaad6bf6c21b51a828db4e75518412bc9d1f01bfe0f0a81e17c48c8a72",
+    "rows": 8040
+  },
+  {
+    "file": "032_2024-10-01.parquet",
+    "sha256": "c2453f8b44a4c440d2330e001b3eeed762f48598d082cc82cb119c3d5e0bf222",
+    "rows": 8040
+  },
+  {
+    "file": "032_2025-01-01.parquet",
+    "sha256": "e6013188b20d37476d5c39d3cc3d895f238157df853f43fc7c19dc6c5f0b2be6",
+    "rows": 8040
+  },
+  {
+    "file": "033_2024-04-01.parquet",
+    "sha256": "be1237e72a3b19e65e8d4828f37b98ef625f0b30dc89c3bef3eb546325642690",
+    "rows": 8040
+  },
+  {
+    "file": "033_2024-07-01.parquet",
+    "sha256": "41247ac8007a02366dbb078355fbbaedd42ea2121f22289b25b6a08d072ff51e",
+    "rows": 7956
+  },
+  {
+    "file": "033_2024-10-01.parquet",
+    "sha256": "443921907e92a4e306bb74c8b7ae6fd3fbdfa2e094d48252211d90d8b0b6b584",
+    "rows": 7980
+  },
+  {
+    "file": "033_2025-01-01.parquet",
+    "sha256": "7cb505fa8a1bfa929f6d4754064246f5d526846358a00b3dcf4e787fb7d1a464",
+    "rows": 8040
+  },
+  {
+    "file": "034_2025-01-01.parquet",
+    "sha256": "23c151a1b6aa8f1e0e3bf9ab62c1d4c408257a296db0782ac1e802dafcc9ec77",
+    "rows": 7830
+  },
+  {
+    "file": "035_2024-04-01.parquet",
+    "sha256": "a003ecbce916f4118c17edd79bc6fddc2735a20992be197894fc241255ee4435",
+    "rows": 8040
+  },
+  {
+    "file": "035_2024-07-01.parquet",
+    "sha256": "4ae2f0c8fc7f886932dd5934ca972baec3af5cb30b15d22d170c315cd6b9c012",
+    "rows": 8040
+  },
+  {
+    "file": "035_2024-10-01.parquet",
+    "sha256": "5031be1985a1ebaa202a62a8adb9ddf601dd1482a2daa044b353c29bf84932af",
+    "rows": 8040
+  },
+  {
+    "file": "035_2025-01-01.parquet",
+    "sha256": "3ff93df75ee80cba272483f91209a488b75cc46de83e46ca84f5ce77a7872a57",
+    "rows": 8040
+  },
+  {
+    "file": "036_2024-04-01.parquet",
+    "sha256": "d588fa8946bb82e8f572a0919d7b45d0035268988a3764bc72e10439fcb990ab",
+    "rows": 8040
+  },
+  {
+    "file": "036_2024-07-01.parquet",
+    "sha256": "2eab4524db3e1fa606ce8e16ab33dfa785212307194392753288312e1ffd379c",
+    "rows": 7926
+  },
+  {
+    "file": "036_2024-10-01.parquet",
+    "sha256": "625487a06f928f32ec3df36acc84e5ffc35960b6bc2db158af1589d4c6e1c06c",
+    "rows": 8040
+  },
+  {
+    "file": "036_2025-01-01.parquet",
+    "sha256": "ea0f8c368d61edaefecd552906e534523e0697949d64f026917ea608b03ea52f",
+    "rows": 8040
+  },
+  {
+    "file": "037_2024-04-01.parquet",
+    "sha256": "c6b88480d0d805e67b5e236061a34e395085e71256d011baffec8641322a14b6",
+    "rows": 8040
+  },
+  {
+    "file": "037_2024-07-01.parquet",
+    "sha256": "22cbc1cd3e448d19e810d213e87f997eae484205de065db999f6d6771645ee15",
+    "rows": 8040
+  },
+  {
+    "file": "037_2024-10-01.parquet",
+    "sha256": "8a7c88012cad6c17405e46033623056bfc06745516ca85b7b4053106896d09c6",
+    "rows": 7980
+  },
+  {
+    "file": "037_2025-01-01.parquet",
+    "sha256": "4e8b18497af8b7479771bc32a77829acfd9f515508c7ee3aafcf404f7e75f00b",
+    "rows": 8040
+  },
+  {
+    "file": "038_2025-01-01.parquet",
+    "sha256": "eb6a1ce356e412141ad3db08fd9d361116aab41154c77a5e6257987c01c60d22",
+    "rows": 7614
+  },
+  {
+    "file": "039_2024-04-01.parquet",
+    "sha256": "323baca3520eaa691230a31713cea331823086cd1fa72a4f3824717acdd4861f",
+    "rows": 8040
+  },
+  {
+    "file": "039_2024-07-01.parquet",
+    "sha256": "32419efdfe1a2670d959e8d8dbb38595a5defcf18007c7d5c7500896abd8feae",
+    "rows": 7980
+  },
+  {
+    "file": "039_2024-10-01.parquet",
+    "sha256": "bb6425b1cdd753d7ea4f6f16378889a12bdaf7d6ddeaf33c0053b050e209e00e",
+    "rows": 8040
+  },
+  {
+    "file": "039_2025-01-01.parquet",
+    "sha256": "7aa468a0671c5d488a680ea8056f46aa5173774120970165a16b197a9b4a6cca",
+    "rows": 8040
+  },
+  {
+    "file": "040_2024-04-01.parquet",
+    "sha256": "ec4a340c3eb694ede31c4cb0341f813450b10e9fa0c7f5a55bd455905cdbfe26",
+    "rows": 7614
+  },
+  {
+    "file": "040_2024-07-01.parquet",
+    "sha256": "3c7926c0e4a74e2c3fb922808f1678bb6eff36b3ecef1d77244e18da72495359",
+    "rows": 7980
+  },
+  {
+    "file": "040_2024-10-01.parquet",
+    "sha256": "790dc25e4b91b8d864e6114dbd23a1e27bb29e1a6d199fbdedb96103b71d6751",
+    "rows": 8040
+  },
+  {
+    "file": "040_2025-01-01.parquet",
+    "sha256": "061b1ad8490b1de3ef5ca9c69bdeecc5abd0e110526ef686153bcb7f3dcd3439",
+    "rows": 8040
+  }
+]

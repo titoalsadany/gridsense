@@ -22,3 +22,7 @@ Requires the original results for the calibration, transfer, monitoring and flex
 ## Research view
 
 Open http://127.0.0.1:8731/#research after starting the dashboard. Select the history budget, feeder and window. The cards and loss bars use the selected budget. The table shows every budget for the selected feeder and dates. Inspect feeder 016 in July to reproduce the sensitivity analysis. Reset filters restores the 90-day comparison. [Report guide and calculation notes](../powerbi/README.md).
+
+## Independent feeder study
+
+Research opens the independent validation by default. Choose a feeder, season and history length. The coverage warning describes the full study, while the cards and bars follow filters. Inspect worst hybrid coverage selects feeder 035 in January. Excluded selections show no eligible results. The study selector also opens the earlier exploratory comparison. Scores average windows within feeders before giving feeders equal weight. The eligibility download lists all planned periods and exclusions.

@@ -159,37 +159,44 @@ function scenarios(){
  };$('#adoption').oninput()
 }
 async function research(id){
- const data=await api('research');
+ const study=window.researchStudy||'independent',independent=study==='independent';
+ const data=await api('research?study='+study);
  if(id!==seq)return;
- const feeds=[...new Set(data.map(r=>r.site))], labels={tree:'Tree',hybrid:'PWCF + tree',PWCF:'PWCF'};
+ const feeds=[...new Set(data.map(r=>r.site))],labels={tree:'Tree',hybrid:'PWCF + tree',PWCF:'PWCF'},budgets=independent?[90,365]:[7,14,30,45,90,180,365];
+ const dates=independent?['2024-04-01','2024-07-01','2024-10-01','2025-01-01']:['2024-07-01','2025-01-01'];
+ const dateNames={'2024-04-01':'April 2024','2024-07-01':'July 2024','2024-10-01':'October 2024','2025-01-01':'January 2025'};
  main.innerHTML=`<div class="stack"><div class="row"><h1>German feeder study</h1><span class="pill">FeederBW · measured demand</span></div>
- <div class="row"><div class="controls"><select id="feeder" aria-label="Feeder"><option value="">All 20 feeders</option>${feeds.map(f=>'<option value="'+f+'">Feeder '+String(f).padStart(3,'0')+'</option>').join('')}</select>
- <select id="period" aria-label="Test window"><option value="">Both windows</option><option value="2024-07-01">July 2024</option><option value="2025-01-01">January 2025</option></select>
- <select id="budget" aria-label="History in days">${[45,90,180,365].map(d=>'<option '+(d===90?'selected':'')+' value="'+d+'">'+d+' days</option>').join('')}</select></div>
- <a class="btn" href="/reports/feeders">All scores · CSV</a></div>
- <div id="metrics" class="cards"></div><div class="pair"><section><h2>Upper forecast loss</h2><p>Shorter bars mean lower loss. Each feeder and window counts equally.</p><div id="bars"></div><p class="result" id="comparison"></p></section>
- <section><h2>How much history helps?</h2><div id="history"></div><small>Days include calibration. PWCF needs 28 days of readings before the hybrid can start fitting.</small></section></div>
- <section><h2>Where the result changes</h2><p>Across both windows the 90-day hybrid had 0.83% higher loss than a year of tree training and calibration. The difference varied by feeder. The uncertainty interval includes a tie.</p>
- <button id="exception">Inspect feeder 016 in July</button> <button id="reset">Reset filters</button>
- <p>In July the 90-day tree covered 87.84% of readings on feeder 016. The hybrid covered 96.87%. Removing this feeder reverses the average advantage over the 90-day tree.</p>
- <details><summary>Method and earlier studies</summary><p>Each test spans 14 days. The forecast targets the upper 98th percentile of active power with 45 minutes of lead time. Coverage counts readings at or below the bound. Scaled loss divides quantile loss by mean absolute power and multiplies by 100. It measures forecast quality, not overloads.</p>
- <p>On the German WPuQ transformer the direct tree scored best overall. On 12 Slovenian stations the local neural hybrid improved on PWCF and the direct neural network. These studies used different measurement sites and evaluation periods.</p></details>
- <div class="controls"><a class="btn" href="/reports/methods">Neural study</a><a class="btn" href="/reports/validation">German validation</a><a class="btn" href="/reports/history">Feeder study</a></div></section></div>`;
+ <div class="row"><div class="controls"><select id="research-study" aria-label="Research study"><option value="independent" ${independent?'selected':''}>Independent validation · 19 feeders</option><option value="exploratory" ${independent?'':'selected'}>Earlier exploratory study · 20 feeders</option></select>
+ <select id="feeder" aria-label="Feeder"><option value="">All ${feeds.length} feeders</option>${feeds.map(f=>'<option value="'+f+'">Feeder '+String(f).padStart(3,'0')+'</option>').join('')}</select>
+ <select id="period" aria-label="Test window"><option value="">All ${dates.length} windows</option>${dates.map(d=>'<option value="'+d+'">'+dateNames[d]+'</option>').join('')}</select>
+ <select id="budget" aria-label="History in days">${budgets.map(d=>'<option '+(d===90?'selected':'')+' value="'+d+'">'+d+' days</option>').join('')}</select></div>
+ <a class="btn" href="/reports/${independent?'independent_scores':'feeders'}">All scores · CSV</a></div>
+ ${independent?'<section><h2>Coverage needs improvement</h2><p>The 90-day hybrid averaged 97.01% coverage against a 98% target. Its worst period was 84.78%, and 21 of 68 eligible periods fell below 97%. These are study-wide findings. A lower average loss does not establish reliable upper forecasts on every feeder.</p><p>Eight of 76 planned periods failed the saved data requirements. Sixteen feeders have all four seasons. <a href="/reports/eligibility">Inspect eligibility and exclusions</a>.</p></section>':''}
+ <div id="metrics" class="cards"></div><div class="pair"><section><h2>Upper forecast loss</h2><p>Shorter bars mean lower loss. I average eligible windows within each feeder, then give feeders equal weight.</p><div id="bars"></div><p class="result" id="comparison"></p></section>
+ <section><h2>History comparison</h2><div id="history"></div><small>Days include the calibration period. Models are compared at matched target times.</small></section></div>
+ <section><h2>${independent?'What the independent study found':'Earlier exploratory findings'}</h2>
+ <p>${independent?'At 90 days the hybrid reduced average loss by 4.73% against the tree and won on 15 of 19 feeders after averaging their eligible seasons. The paired difference was −0.1107, with a 95% feeder bootstrap interval of [−0.1789, −0.0403]. This supports an average loss improvement under the saved rule. The full-year tree still had lower average loss than the 90-day hybrid. These are study-wide comparisons.':'The earlier 90-day hybrid scored 1.6884 against 1.8170 for the 90-day tree. Removing feeder 016 reversed that average advantage. These exploratory results informed the later independent protocol.'}</p>
+ <button id="exception">${independent?'Inspect worst hybrid coverage · feeder 035 in January':'Inspect feeder 016 in July'}</button> <button id="reset">Reset filters</button>
+ <details><summary>Method and limits</summary><p>Each window spans 14 days. The target is the upper 98th percentile of signed active power, one hour between interval starts or 45 minutes after the latest input interval ends. Coverage counts readings at or below the bound. Scaled loss divides quantile loss by mean absolute power and multiplies by 100. It cannot establish equipment overload.</p><p>${independent?'Settings were fixed before this comparison. The retained 68 periods contain 90,518 matched targets. Missing seasons affect representativeness. Feeders share one operator and may share weather. The results do not establish national generalization or a minimum history requirement.':'The earlier study uses two seasonal windows and 53,590 matched targets.'}</p></details>
+ <div class="controls"><a class="btn" href="/reports/${independent?'independent':'history'}">Study report</a><a class="btn" href="/reports/validation">German transformer validation</a></div></section></div>`;
  function update(){
- const rows=data.filter(r=>(!$('#feeder').value||r.site==$('#feeder').value)&&(!$('#period').value||r.start==$('#period').value));
- const d=+$('#budget').value,mean=(k,n,fn)=>{const a=rows.filter(r=>r.days===n&&r.model===k);return a.reduce((s,r)=>s+fn(r),0)/a.length};
- const score=(k,n=d)=>mean(k,n,r=>100*r.loss_kw/r.scale_kw),cov=k=>mean(k,d,r=>r.coverage);
- const h=score('hybrid'),t=score('tree'),mx=Math.max(h,t,score('PWCF'));
- $('#metrics').innerHTML=card('Forecast intervals',rows.filter(r=>r.days===d&&r.model==='tree').reduce((s,r)=>s+r.test,0).toLocaleString('en-US'),'','Matched across models')+card('Tree coverage',fmt(cov('tree')*100,2),'%','Target 98%')+card('Hybrid coverage',fmt(cov('hybrid')*100,2),'%','Target 98%')+card('Local history',d,'days','Includes calibration');
- $('#bars').innerHTML=Object.keys(labels).map((k,j)=>bar(labels[k],fmt(score(k),4),100*score(k)/mx,[ink,green,gold][j])).join('');
- $('#comparison').textContent='Hybrid loss is '+fmt(100*Math.abs(h/t-1),2)+'% '+(h<t?'lower':'higher')+' than tree loss with '+d+' days of history.';
- $('#history').innerHTML=table(['Days','Tree','PWCF + tree'],[7,14,30,45,90,180,365].map(n=>[n,fmt(score('tree',n),4),n<45?'—':fmt(score('hybrid',n),4)]));
+ const rows=data.filter(r=>(!$('#feeder').value||r.site==$('#feeder').value)&&(!$('#period').value||r.start==$('#period').value)),d=+$('#budget').value;
+ const selected=(k,n=d)=>rows.filter(r=>r.days===n&&r.model===k);
+ const mean=(k,n,fn)=>{const a=selected(k,n),groups=new Map();for(const r of a){if(!groups.has(r.site))groups.set(r.site,[]);groups.get(r.site).push(fn(r))}const v=[...groups.values()].map(g=>g.reduce((s,x)=>s+x,0)/g.length);return v.length?v.reduce((s,x)=>s+x,0)/v.length:NaN};
+ const show=(v,n=4)=>Number.isFinite(v)?fmt(v,n):'—',score=(k,n=d)=>mean(k,n,r=>100*r.loss_kw/r.scale_kw),cov=k=>mean(k,d,r=>r.coverage),h=score('hybrid'),t=score('tree'),mx=Math.max(...Object.keys(labels).map(k=>score(k)).filter(Number.isFinite));
+ const hy=selected('hybrid'),worst=hy.length?Math.min(...hy.map(r=>r.coverage)):NaN,below=hy.filter(r=>r.coverage<.97).length;
+ $('#metrics').innerHTML=card('Forecast intervals',selected('tree').reduce((s,r)=>s+r.test,0).toLocaleString('en-US'),'','Matched across methods')+card('Tree coverage',show(100*cov('tree'),2),'%','Target 98%')+card('Hybrid coverage',show(100*cov('hybrid'),2),'%','Target 98%')+card('Worst hybrid period',show(100*worst,2),'%','Among selected eligible periods')+card('Hybrid periods below 97%',below+' / '+hy.length,'','Descriptive reporting threshold');
+ $('#bars').innerHTML=Number.isFinite(mx)?Object.keys(labels).filter(k=>Number.isFinite(score(k))).map((k,j)=>bar(labels[k],show(score(k)),100*score(k)/mx,[ink,green,gold][j])).join(''):'<p>No eligible results for these filters. See the eligibility report.</p>';
+ $('#comparison').textContent=Number.isFinite(h)&&Number.isFinite(t)?'Hybrid loss is '+fmt(100*Math.abs(h/t-1),2)+'% '+(h<t?'lower':'higher')+' than tree loss with '+d+' days of history.':'This selection has no eligible hybrid/tree comparison.';
+ $('#history').innerHTML=table(['Days','Tree','PWCF + tree'],budgets.map(n=>[n,show(score('tree',n)),show(score('hybrid',n))]));
  }
+ $('#research-study').onchange=e=>{window.researchStudy=e.target.value;render()};
  for(const s of ['#feeder','#period','#budget'])$(s).onchange=update;
- $('#exception').onclick=()=>{$('#feeder').value=16;$('#period').value='2024-07-01';$('#budget').value=90;update()};
+ $('#exception').onclick=()=>{$('#feeder').value=independent?35:16;$('#period').value=independent?'2025-01-01':'2024-07-01';$('#budget').value=90;update()};
  $('#reset').onclick=()=>research(id);
  update()
 }
+
 
 
 function evidence(){

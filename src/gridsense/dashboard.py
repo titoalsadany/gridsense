@@ -29,6 +29,9 @@ FILES = {
     "font-licenses.txt": "text/plain; charset=utf-8",
 }
 REPORTS = {
+    "independent": "independent_validation/README.md",
+    "independent_scores": "independent_validation/scores.csv",
+    "eligibility": "independent_validation/eligibility.csv",
     "feeders": "feeders/scores.csv",
     "history": "feeders/README.md",
     "validation": "validation/README.md",
@@ -282,7 +285,11 @@ class Study:
 
     def query(self, route, q):
         if route == "/api/research":
-            return pd.read_csv(self.results / REPORTS["feeders"]).to_dict("records")
+            study = q.get("study", "independent")
+            if study not in {"independent", "exploratory"}:
+                raise ValueError("Unknown research study")
+            key = "independent_scores" if study == "independent" else "feeders"
+            return pd.read_csv(self.results / REPORTS[key]).to_dict("records")
         if route == "/api/start":
             return self.panel
         if route == "/api/labels":

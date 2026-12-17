@@ -3,11 +3,11 @@
   "name": "695e21512bca3ffbde3a",
   "position": {
     "x": 760,
-    "y": 170,
+    "y": 245,
     "width": 500,
-    "height": 530,
-    "z": 930,
-    "tabOrder": 930
+    "height": 455,
+    "z": 1005,
+    "tabOrder": 1005
   },
   "visual": {
     "visualType": "tableEx",
@@ -79,6 +79,19 @@
                 }
               },
               "queryRef": "Scores.Gap to target"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scores"
+                    }
+                  },
+                  "Property": "Worst coverage"
+                }
+              },
+              "queryRef": "Scores.Worst coverage"
             }
           ]
         }

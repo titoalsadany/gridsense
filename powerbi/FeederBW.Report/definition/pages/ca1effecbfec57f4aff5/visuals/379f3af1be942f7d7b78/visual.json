@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
-  "name": "1a900952edaf0ae8a280",
+  "name": "379f3af1be942f7d7b78",
   "position": {
     "x": 20,
-    "y": 170,
+    "y": 245,
     "width": 720,
-    "height": 530,
-    "z": 190,
-    "tabOrder": 190
+    "height": 455,
+    "z": 265,
+    "tabOrder": 265
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -80,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scaled loss   /   Shared histories from 45 days or one selected duration'"
+                  "Value": "'Scaled loss / 90 days unless one duration selected'"
                 }
               }
             },

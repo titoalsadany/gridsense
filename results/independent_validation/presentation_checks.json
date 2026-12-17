@@ -1,0 +1,19 @@
+{
+  "original_tests": 337,
+  "public_tests": 339,
+  "failures": 0,
+  "warnings_per_suite": 108,
+  "powerbi_pages_reviewed": 3,
+  "powerbi_groups_checked": 6,
+  "metric_tolerance": 1e-09,
+  "dashboard_checked": [
+    "independent default",
+    "worst coverage shortcut",
+    "excluded period",
+    "earlier exploratory study",
+    "UTF-8 text",
+    "responsive result cards"
+  ],
+  "unchanged_research_results": true,
+  "individual_forecasts_published": false
+}
