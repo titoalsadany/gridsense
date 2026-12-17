@@ -6,6 +6,8 @@ How much local history do I need to forecast high demand on a low-voltage feeder
 
 I compared forecasts on 20 German feeders, then tested the fixed methods on 19 additional [FeederBW](https://zenodo.org/records/19550073) feeders across four seasons. With 90 days of local history, the hybrid had 4.73% lower average loss than the tree in the independent study. Coverage remained below the 98% target on average and fell to 84.78% in the worst period. I report those failures alongside the improvement.
 
+Read the [two-page research summary](docs/research/research_summary.pdf) and [full research report](docs/research/final_research_report.pdf). The report explains how the earlier model experiments connect to the independent feeder study.
+
 [Open the Power BI guide](powerbi/README.md) · [Independent study and limits](results/independent_validation/README.md) · [German transformer validation](results/validation/README.md)
 
 ![Independent seasonal comparison and coverage failures](results/independent_validation/seasonal_validation.png)
@@ -79,7 +81,7 @@ Keep data in a local directory outside the repository and OneDrive. The default 
 - `src/gridsense/suite/` contains forecasting, calibration and scoring.
 - `monitoring.py` and `detection.py` detect anomalies and manage review decisions.
 - `future_grid.py`, `powerflow.py` and `flexibility.py` evaluate grid conditions and scheduling.
-- `scripts/verify_phase*.py` independently check stored results. [Study reports](results/flexibility/README.md) include model comparisons and stress cases.
+- `scripts/verify_*.py` independently check stored results. [Study reports](results/flexibility/README.md) include model comparisons and stress cases.
 
 ## Sources and scope
 

@@ -37,3 +37,11 @@ powerbi/**/.pbi/
 powerbi/**/localSettings.json
 
 !results/**/*.png
+
+# Local working notes
+/docs/research/repository_review.md
+/docs/research/learning_notes.md
+/docs/research/evidence_checks.json
+/docs/research/layout_checks.json
+/docs/research/document_manifest.json
+/docs/LOCAL_HANDOFF.md

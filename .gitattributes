@@ -2,3 +2,4 @@
 *.png binary
 *.parquet binary
 *.npz binary
+*.pdf binary
