@@ -54,7 +54,7 @@ After training, a verifier metadata label was corrected to distinguish 408 score
 
 ## Software test result
 
-The complete suites were run with the existing optional GridForm source configured. Final counts are recorded below. Test logs remain local because they contain machine paths. These tests check software behaviour and do not remove the field validation limits described above.
+The complete suites were run with the existing optional Anschlussplaner source configured. Final counts are recorded below. Test logs remain local because they contain machine paths. These tests check software behaviour and do not remove the field validation limits described above.
 
 The supplementary source check matched all 90,518 evaluation targets to the source measurements. The individual forecast archive contains 543,108 rows across six matched method/history combinations. No model settings were changed after inspecting the reserved results. These feeders have now been used for evaluation and should not be described as untouched data for future tuning.
 

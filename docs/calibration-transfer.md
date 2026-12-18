@@ -21,7 +21,7 @@ $p = ".venv/Scripts/python.exe"
 & $p scripts/transfer_review.py
 ```
 
-Set GRIDFORM_DATA only for optional integration tests. Use the independent SimBench source for transfer. Keep the two base grids rural3-ev00-s0 and urban6-ev00-s0 built. Data, predictions and model weights belong under GRIDSENSE_DATA outside git and OneDrive. The default is the user's gridsense-data directory. No raw-data write is required. The transfer entry point is separate because a global network must be fitted once across horizons. It shares the split, data loaders, PWCF and scoring functions with the earlier runner.
+Set `GRIDFORM_DATA` only for optional integration tests using the Anschlussplaner data source. The setting keeps its historical name for compatibility. Use the independent SimBench source for transfer. Keep the two base grids rural3-ev00-s0 and urban6-ev00-s0 built. Data, predictions and model weights belong under GRIDSENSE_DATA outside git and OneDrive. The default is the user's gridsense-data directory. No raw-data write is required. The transfer entry point is separate because a global network must be fitted once across horizons. It shares the split, data loaders, PWCF and scoring functions with the earlier runner.
 
 ## Deployment clock
 

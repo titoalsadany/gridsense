@@ -6,7 +6,7 @@ I checked the saved studies against their assumptions before comparing the resul
 
 ## Rechecked results
 
-I ran the Python suite with the optional GridForm data source configured. SimBench raised pandas compatibility warnings during conversion. I kept the recorded dependency versions for comparison.
+I ran the Python suite with the optional Anschlussplaner data source configured. SimBench raised pandas compatibility warnings during conversion. I kept the recorded dependency versions for comparison.
 
 The four verification scripts ran against copies of the result folders. The data quality summary, transfer results and engineering verification JSON matched the originals after parsing. The checks reused existing predictions and schedules. They did not retrain the networks.
 
