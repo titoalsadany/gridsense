@@ -160,7 +160,7 @@ I have evidence of a modest average loss benefit from the hybrid under this desi
 
 The next focused forecasting question is whether calibration based on recently completed observations can improve local coverage when demand changes. That work should compare loss and coverage together, use only completed outcomes, and reserve fresh evaluation data before choosing the method. Increasing every upper estimate could raise coverage while reducing its practical usefulness.
 
-GridSense demonstrates data preparation, chronological evaluation, machine learning, electrical simulation and reporting of negative results. GridAsset is the next asset-data and GIS project. A later connection to GridForm should define the network baseline, units, timing, forecast target, uncertainty and scenario assumptions before using forecasts in planning.
+GridSense demonstrates data preparation, chronological evaluation, machine learning, electrical simulation and reporting of negative results. GridAsset is the next asset-data and GIS project. A later connection to Anschlussplaner should define the network baseline, units, timing, forecast target, uncertainty and scenario assumptions before using forecasts in planning.
 
 ## References and evidence
 

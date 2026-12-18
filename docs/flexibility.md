@@ -4,11 +4,11 @@
 
 How does a forecaster trained on one measured transformer respond to other grids, and can moving home EV charging reduce peak demand without breaking deadlines or creating new electrical violations?
 
-This is a retrospective, balanced AC simulation. The study uses no external charging fleet. The original measurements, GRIDFORM and transfer checkpoints remain unchanged. The six [SimBench](https://simbench.de/en/) networks in the existing data engine use the same 2016 quarter-hour profile year. The 2024 and 2034 labels identify SimBench scenarios. These results cannot predict the condition of a specific utility grid in those years.
+This is a retrospective, balanced AC simulation. The study uses no external charging fleet. The original measurements, Anschlussplaner and transfer checkpoints remain unchanged. The six [SimBench](https://simbench.de/en/) networks in the existing data engine use the same 2016 quarter-hour profile year. The 2024 and 2034 labels identify SimBench scenarios. These results cannot predict the condition of a specific utility grid in those years.
 
 ## Reproduce from the repository root
 
-Use the locked environment with torch, the six existing SimBench datasets, the WPuQ build, detection metrics and all three WPuQ-only transfer full-history checkpoints. The commands regenerate flexibility artifacts. For the optional GRIDFORM integration tests, configure GRIDFORM_DATA as in the repository setup. Leave GRIDSENSE_SOURCE at its independent SimBench default.
+Use the locked environment with torch, the six existing SimBench datasets, the WPuQ build, detection metrics and all three WPuQ-only transfer full-history checkpoints. The commands regenerate flexibility artifacts. For the optional Anschlussplaner integration tests, configure GRIDFORM_DATA as in the repository setup. Leave GRIDSENSE_SOURCE at its independent SimBench default.
 
 ```powershell
 $env:PYTHONPATH = "src"

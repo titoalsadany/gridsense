@@ -64,7 +64,7 @@ $p = ".venv/Scripts/python.exe"
 & $p -m gridsense data list
 ```
 
-The deep extra installs PyTorch. My Windows environment used the versions in [requirements-lock.txt](requirements-lock.txt), including a CUDA build, so pick a PyTorch build that fits your machine. Optional GRIDFORM tests skip without that separate source. For the full dashboard, follow [the dashboard guide](docs/dashboard.md) and select Research.
+The deep extra installs PyTorch. My Windows environment used the versions in [requirements-lock.txt](requirements-lock.txt), including a CUDA build, so pick a PyTorch build that fits your machine. Optional Anschlussplaner integration tests skip without that separate source. For the full dashboard, follow [the dashboard guide](docs/dashboard.md) and select Research.
 
 ## Reproduce the research
 

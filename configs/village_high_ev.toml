@@ -4,7 +4,7 @@ network = "rural3"
 seed = 42
 
 [limits]                     # study settings, not an operator's planning rules
-min_voltage_pu = 0.95        # operating alarm level; GRIDFORM's planning band is 0.90
+min_voltage_pu = 0.95        # operating alarm level; Anschlussplaner’s planning band is 0.90
 max_trafo_loading_pct = 100
 max_line_loading_pct = 100
 
